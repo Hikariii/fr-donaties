@@ -1,0 +1,251 @@
+/* LIVE: stijl van de Geefshop. Lees docs/live/README.md.
+   De indeling volgt het concept "Forerunner Geefshop"; de kleuren en het
+   lettertype zijn die van forerunner.nl en van de andere formulieren. De
+   achtergrond is doorzichtig, zodat de sectie op forerunner.nl zichtbaar blijft. */
+:root {
+  --accent: hsl(18.84, 67.6%, 35.1%);
+  --accent-donker: hsl(18.84, 67.6%, 28%);
+  --accent-licht: hsl(18.84, 60%, 95%);
+  --petrol: hsl(182, 32.61%, 18.04%);
+  --salie: hsl(163.13, 13.11%, 52.16%);
+  --salie-licht: hsl(163, 18%, 92%);
+  --zand: hsl(34, 36%, 91%);
+  --tekst: hsl(0, 0%, 10.98%);
+  --grijs: hsl(0, 0%, 40%);
+  --rand: hsl(0, 0%, 87%);
+  --vlak: hsl(40, 30%, 97%);
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--tekst);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+/* Geen zijmarge: de winkel lijnt uit met de pagina eromheen. De focusranden
+   liggen daarom binnen de elementen, anders snijdt de iframe ze af. */
+.pagina { max-width: 1240px; margin: 0 auto; padding: .4rem 0 1rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; }
+[hidden] { display: none !important; }
+
+/* Filter per land */
+.landen {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  margin-bottom: 1.25rem;
+}
+.landen a {
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  background: var(--salie-licht);
+  color: var(--petrol);
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  text-decoration: none;
+}
+.landen a:hover { background: hsl(163, 18%, 85%); }
+.landen a[aria-current] { background: var(--petrol); color: #fff; }
+
+/* Welkom */
+.welkom {
+  padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--zand);
+  border-radius: var(--radius);
+}
+.welkom h1 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem); font-weight: 600; line-height: 1.15;
+  color: var(--petrol);
+}
+.welkom p { margin: 0; max-width: 60ch; }
+
+/* Algemene gift */
+.algemeen {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem;
+  margin-top: 1rem; padding: 1rem 1.25rem;
+  background: var(--salie-licht);
+  border-radius: var(--radius);
+}
+/* In de balk: tekst, bedragen en knop op één regel; smaller lopen ze door. */
+.algemeen .bedragen { flex: none; }
+.algemeen .kiezer-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.algemeen .bedrag-kiezer { flex-wrap: nowrap; }
+/* Bedragkiezer (bedrag.js), in de balk en op de betaalpagina */
+.bedrag-kiezer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; }
+.bedrag-kiezer .kiezer-label { flex-basis: 100%; font-size: .85rem; font-weight: 500; }
+.bedrag-kiezer .snel { display: flex; gap: .5rem; }
+.bedrag-kiezer button {
+  font: inherit; font-weight: 600; white-space: nowrap;
+  min-width: 4.5rem; padding: .6rem .9rem;
+  background: #fff; color: var(--tekst);
+  border: 2px solid var(--rand); border-radius: 10px;
+  cursor: pointer;
+}
+.bedrag-kiezer button:hover { border-color: var(--salie); }
+.bedrag-kiezer button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-licht); color: var(--accent); }
+.bedrag-kiezer .ander { margin-left: .4rem; font-size: .85rem; }
+.euro-veld {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: 0 .8rem; background: #fff;
+  border: 2px solid var(--rand); border-radius: 10px;
+}
+.euro-veld:focus-within { border-color: var(--petrol); }
+.euro-veld input { width: 7rem; padding: .6rem 0; font: inherit; border: 0; background: transparent; }
+.euro-veld input:focus { outline: none; }
+@media (max-width: 600px) {
+  .bedrag-kiezer .ander { margin-left: 0; flex-basis: 100%; }
+  .bedrag-kiezer .snel button { flex: 1; min-width: 0; }
+  .bedrag-kiezer .snel, .euro-veld { flex: 1; }
+  .euro-veld input { width: 100%; }
+}
+.algemeen .wat { flex: 1; min-width: 14rem; }
+.algemeen h2 { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--petrol); }
+.algemeen p { margin: 0; font-size: .85rem; color: var(--grijs); }
+.knop {
+  display: inline-block;
+  padding: .7rem 1.4rem;
+  border-radius: 10px;
+  background: var(--accent); color: #fff;
+  font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.knop:hover { background: var(--accent-donker); }
+
+/* Cadeaus */
+.kies { margin: 2rem 0 .9rem; font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; color: var(--petrol); }
+.cadeaus { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.cadeau {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(30, 60, 55, .1);
+  overflow: hidden;
+  color: inherit; text-decoration: none;
+  -webkit-user-select: none; user-select: none;
+  transition: box-shadow .15s, transform .15s;
+}
+a.cadeau:hover { box-shadow: 0 6px 18px rgba(30, 60, 55, .18); transform: translateY(-2px); }
+.cadeau img { display: block; width: 100%; aspect-ratio: 739 / 315; object-fit: cover; }
+.cadeau .inhoud { flex: 1; display: flex; flex-direction: column; padding: .9rem 1rem 1rem; }
+.land {
+  display: block; margin: 0;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--salie);
+}
+.cadeau .titel { display: block; margin-top: .15rem; font-size: 1.05rem; font-weight: 600; color: var(--petrol); }
+/* De tekst vult de ruimte op, zodat de knoppen in een rij op één lijn staan. */
+.cadeau .tekst { flex: 1; display: block; margin: .35rem 0 .9rem; font-size: .85rem; color: var(--grijs); }
+.cadeau .knop {
+  display: flex; justify-content: space-between; gap: .5rem;
+  padding: .55rem .9rem; font-size: .85rem;
+}
+.cadeau .prijs { font-weight: 700; }
+a.cadeau:hover .knop { background: var(--accent-donker); }
+a.cadeau:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; }
+.cadeau.volgt { opacity: .6; }
+.cadeau.volgt .knop { background: var(--grijs); }
+
+/* Detailpagina */
+.kruimel {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  padding: .7rem 1.1rem; margin-bottom: 1.25rem;
+  background: var(--zand); border-radius: var(--radius);
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+.kruimel a { color: var(--petrol); }
+.kruimel span[aria-hidden] { color: var(--grijs); }
+.kruimel [aria-current] { color: var(--grijs); }
+
+.verhaal { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 760px) { .verhaal { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.verhaal.zonder-foto { grid-template-columns: 1fr; max-width: 46rem; }
+.verhaal img { display: block; width: 100%; border-radius: var(--radius); object-fit: cover; }
+.verhaal img.staand { aspect-ratio: 4 / 5; max-height: 560px; object-position: center 30%; }
+.verhaal img.liggend { aspect-ratio: 4 / 3; }
+.verhaal h1 {
+  margin: .2rem 0 .8rem;
+  font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 600; line-height: 1.2;
+  color: var(--petrol);
+}
+.verhaal h1:focus { outline: none; }
+.verhaal .tekst p:not(.land) { margin: 0 0 1rem; }
+
+.geef-blok {
+  margin-top: 2rem; padding: clamp(1.1rem, 3vw, 1.75rem);
+  background: #fff; border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(30, 60, 55, .1);
+}
+.geef-blok h2 { margin: 0 0 .6rem; font-size: 1.3rem; font-weight: 600; color: var(--petrol); }
+.formulier-cadeau {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem;
+  padding: .8rem 1rem; margin-bottom: 1rem;
+  background: var(--accent-licht); border-radius: 10px;
+}
+.formulier-cadeau .naam { font-weight: 600; }
+.formulier-cadeau.vrij { display: block; }
+.formulier-cadeau .bedrag { font-size: 1.2rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.formulier-cadeau .bedrag span { margin-right: .4rem; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.geen-mandje { margin: .9rem 0 0; font-size: .8rem; color: var(--grijs); }
+
+/* Velden, gevuld door startFormulier() in formulier.js */
+.velden { display: grid; gap: .75rem; }
+@media (min-width: 640px) { .velden { grid-template-columns: 1fr 1fr; } }
+.veldnaam { display: block; font-size: .85rem; font-weight: 500; margin-bottom: .25rem; }
+.velden input {
+  width: 100%;
+  font: inherit; font-size: 1.05rem;
+  padding: .8rem 1rem;
+  border: 2px solid var(--rand);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.velden input:focus { outline: none; border-color: var(--petrol); }
+.velden input[aria-invalid="true"] { border-color: #b00020; }
+.nieuwsbrief {
+  display: flex; gap: .6rem; align-items: flex-start;
+  margin-top: .8rem; font-size: .85rem; color: var(--grijs); cursor: pointer;
+}
+.nieuwsbrief input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+.fout { color: #b00020; font-size: .85rem; margin: .4rem 0 0; }
+.fout:empty { display: none; }
+
+.geef {
+  margin-top: 1rem; width: 100%;
+  font: inherit; font-size: 1.15rem; font-weight: 700;
+  padding: 1rem;
+  color: #fff; background: var(--accent);
+  border: 0; border-radius: var(--radius);
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+@media (min-width: 640px) { .geef { width: auto; min-width: 22rem; } }
+.geef:hover { background: var(--accent-donker); }
+.geef:active { transform: scale(.99); }
+.geef:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.geef:disabled { opacity: .55; cursor: wait; }
+
+.vertrouwen {
+  list-style: none; margin: 1.25rem 0 0; padding: 1rem 1.1rem;
+  background: var(--vlak); border-radius: var(--radius);
+  font-size: .82rem; color: var(--grijs);
+  display: grid; gap: .3rem;
+}
+.vertrouwen li { display: flex; gap: .5rem; }
+.vertrouwen li::before { content: "✓"; color: var(--salie); font-weight: 700; }
+
+/* Melding in de testmodus (?test) */
+dialog { border: 0; border-radius: var(--radius); padding: 1.25rem; max-width: min(90vw, 520px); box-shadow: 0 10px 40px rgba(0,0,0,.25); font: inherit; }
+dialog h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+dialog pre { background: var(--vlak); padding: .75rem; border-radius: 8px; font-size: .8rem; white-space: pre-wrap; }
+dialog button { font: inherit; padding: .5rem 1rem; border-radius: 8px; border: 0; background: var(--petrol); color: #fff; cursor: pointer; }
+
+/* De balk van de algemene gift op smallere schermen. Na de rest, zodat deze
+   regels winnen. */
+/* Smaller: de tekst boven, de bedragen en de knop samen eronder. */
+@media (max-width: 1100px) { .algemeen .wat { flex-basis: 100%; } .algemeen .bedragen { flex: 1 1 auto; } }
+/* Telefoon: de bedragen over de hele breedte, het andere bedrag eronder. */
+@media (max-width: 600px) {
+  .algemeen .bedragen { flex-basis: 100%; }
+  .algemeen .bedrag-kiezer { flex-wrap: wrap; }
+  .algemeen .knop { flex: 1; text-align: center; }
+}
