@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geefshop — Forerunner</title>
+<!--
+  LIVE: de Geefshop van Forerunner, gemaakt om in een iframe op forerunner.nl
+  te staan en later los op go.forerunner.nl. Ze ontvangt echte donaties. Lees
+  docs/live/README.md voordat je iets wijzigt.
+
+  Een overzicht van cadeaus uit de kernprojecten, met een filter per land, en
+  per cadeau een detailpagina met het formulier (#cadeau/<id>). De cadeaus
+  staan in cadeaus.js, het overzicht en de detailpagina in winkel.js, het
+  formulier en het versturen in formulier.js.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gedeeld.css">
+</head>
+<body>
+<div class="pagina">
+  <section id="overzicht">
+    <nav class="landen" aria-label="Cadeaus per land"></nav>
+
+    <header class="welkom">
+      <h1>Een klein cadeau. Een groot verschil.</h1>
+      <p>Een schoolpakket, voedsel voor een gezin of een Bijbel. Met jouw cadeau maak je heel concreet verschil via onze lokale samenwerkingspartners.</p>
+    </header>
+
+    <div class="algemeen">
+      <div class="wat">
+        <h2>Waar mijn hulp het meest nodig is</h2>
+        <p>Een algemene gift met een bedrag naar keuze.</p>
+      </div>
+      <div class="bedragen" id="algemeen-bedrag"></div>
+      <a class="knop" id="naar-vrij-bedrag" href="#vrij-bedrag">Geef een vrij bedrag <span aria-hidden="true">›</span></a>
+    </div>
+
+    <h2 class="kies">Kies een cadeau</h2>
+    <div class="cadeaus"></div>
+  </section>
+
+  <section id="detail" hidden>
+    <nav class="kruimel" aria-label="Waar je bent"></nav>
+    <div class="verhaal"></div>
+
+    <form id="donatie" class="geef-blok">
+      <h2>Geef dit cadeau</h2>
+      <div id="formulier-cadeau" class="formulier-cadeau"></div>
+      <div id="formulier-velden"></div>
+      <p class="geen-mandje">Het cadeau en het bedrag liggen vast. Er is geen winkelmandje en geen cadeaucertificaat.</p>
+    </form>
+  </section>
+</div>
+
+<script type="module">
+  import { CADEAUS, VRIJ_BEDRAG } from './cadeaus.js';
+  import { startWinkel } from './winkel.js';
+  import { startFormulier } from './formulier.js';
+  import { meldHoogteAanOuder } from './inbedding.js';
+
+  const kiesCadeau = startFormulier(document.getElementById('donatie'));
+  startWinkel({
+    cadeaus: CADEAUS,
+    vrijBedrag: VRIJ_BEDRAG,
+    overzicht: document.getElementById('overzicht'),
+    detail: document.getElementById('detail'),
+    toonCadeau: kiesCadeau,
+  });
+  meldHoogteAanOuder();
+</script>
+</body>
+</html>

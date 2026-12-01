@@ -32,6 +32,15 @@ afbeeldingen.
 | Geef hoop Paraguay, eenmalig | `geef-hoop-paraguay/index.html` | `https://hikariii.github.io/fr-donaties/live/geef-hoop-paraguay/` | FR430 |
 | Geef hoop Paraguay, maandelijks | `geef-hoop-paraguay/maandelijks.html` | `https://hikariii.github.io/fr-donaties/live/geef-hoop-paraguay/maandelijks.html` | FR430 |
 | Een kind helpen, eenmalig | `kind-helpen/index.html` | `https://hikariii.github.io/fr-donaties/live/kind-helpen/` | FR230 en FR430 |
+| Geefshop, eenmalig (nog niet ingebouwd) | `geefshop/index.html` | `https://hikariii.github.io/fr-donaties/live/geefshop/` | per cadeau, zie `geefshop/cadeaus.js` |
+
+De Geefshop is één pagina met een overzicht van cadeaus en per cadeau een
+detailpagina met het formulier (`#cadeau/<id>`). Een cadeau zonder bedrag staat
+pas in de winkel als het een bedrag heeft; met `?test` zie je het al. De "+"
+bij "Waar mijn hulp het meest nodig is" klapt een bedragkiezer uit; de knop
+ernaast opent de betaalpagina voor een vrij bedrag (`#vrij-bedrag`). Die gift
+gaat naar FR000, "waar het meest nodig is", net als in het algemene
+donatieformulier.
 
 Elke actie heeft een eigen map, en de mappen delen ook onderling geen code.
 `kind-helpen/` staat op <https://www.forerunner.nl/kind-sponsoren>: één
