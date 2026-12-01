@@ -14,7 +14,7 @@
 //   naam         de naam in het formulier ('Voedselpakket Paraguay')
 //   tekst        één zin op de kaart
 //   verhaal      (optioneel) alinea's op de detailpagina; anders de tekst
-//   foto         img/<id>.jpg, liggend
+//   foto         img/<id>.jpg, vierkant
 //   fotoGroot    (optioneel) een staande foto voor de detailpagina
 
 export const CADEAUS = [

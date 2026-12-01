@@ -8,7 +8,7 @@
   --accent-licht: hsl(18.84, 60%, 95%);
   --petrol: hsl(182, 32.61%, 18.04%);
   --salie: hsl(163.13, 13.11%, 52.16%);
-  --salie-licht: hsl(163, 18%, 92%);
+  --salie-licht: #eaf2f0; /* als de lichte secties van forerunner.nl */
   --zand: hsl(34, 36%, 91%);
   --tekst: hsl(0, 0%, 10.98%);
   --grijs: hsl(0, 0%, 40%);
@@ -50,13 +50,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--salie); outline
 /* Welkom */
 .welkom {
   padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem);
-  background: var(--zand);
+  background: #cbdfda; /* salie #97BFB4 van Forerunner, half met wit */
+  color: #000;
   border-radius: var(--radius);
 }
 .welkom h1 {
   margin: 0 0 .5rem;
   font-size: clamp(1.6rem, 4.2vw, 2.6rem); font-weight: 600; line-height: 1.15;
-  color: var(--petrol);
+  color: #000;
 }
 .welkom p { margin: 0; max-width: 60ch; }
 
@@ -125,7 +126,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--salie); outline
   transition: box-shadow .15s, transform .15s;
 }
 a.cadeau:hover { box-shadow: 0 6px 18px rgba(30, 60, 55, .18); transform: translateY(-2px); }
-.cadeau img { display: block; width: 100%; aspect-ratio: 739 / 315; object-fit: cover; }
+.cadeau img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .cadeau .inhoud { flex: 1; display: flex; flex-direction: column; padding: .9rem 1rem 1rem; }
 .land {
   display: block; margin: 0;
@@ -161,7 +162,7 @@ a.cadeau:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; 
 .verhaal.zonder-foto { grid-template-columns: 1fr; max-width: 46rem; }
 .verhaal img { display: block; width: 100%; border-radius: var(--radius); object-fit: cover; }
 .verhaal img.staand { aspect-ratio: 4 / 5; max-height: 560px; object-position: center 30%; }
-.verhaal img.liggend { aspect-ratio: 4 / 3; }
+.verhaal img.liggend { aspect-ratio: 1 / 1; max-height: 560px; }
 .verhaal h1 {
   margin: .2rem 0 .8rem;
   font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 600; line-height: 1.2;
