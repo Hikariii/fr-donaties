@@ -20,7 +20,7 @@
 export const CADEAUS = [
   {
     id: 'paraguay-voedselpakket', land: 'Paraguay', projectcode: 'FR430', bedrag: '30',
-    titel: 'Een volle voorraadkast', kop: 'Geef een gezin een volle voorraadkast',
+    titel: 'Voedselpakket voor een gezin', kop: 'Geef een gezin een voedselpakket',
     naam: 'Voedselpakket Paraguay',
     tekst: 'Een voedselpakket geeft een gezin rust en houvast.',
     verhaal: [
