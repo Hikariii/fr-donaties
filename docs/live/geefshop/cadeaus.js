@@ -16,8 +16,47 @@
 //   verhaal      (optioneel) alinea's op de detailpagina; anders de tekst
 //   foto         img/<id>.jpg, vierkant
 //   fotoGroot    (optioneel) een staande foto voor de detailpagina
+//
+// De volgorde hier is de volgorde in de winkel: per land, en binnen een land
+// het hoogste bedrag eerst, net als op de actiepagina's. De volgorde van de
+// landen is ook die van het filter.
 
 export const CADEAUS = [
+  {
+    id: 'india-schoolgeld', land: 'India', projectcode: 'FR230', bedrag: '150',
+    titel: 'Schoolgeld voor een heel jaar', naam: 'Schoolgeld voor een heel jaar India',
+    tekst: 'Een kind uit Grace Home gaat een heel jaar naar school.',
+  },
+  {
+    id: 'india-bijbels-liedboeken', land: 'India', projectcode: 'FR201', bedrag: '50',
+    titel: 'Vijf Bijbels en liedboeken', naam: 'Vijf Bijbels en liedboeken India',
+    tekst: 'Steun jonge kerken met Bijbels en liedboeken, voor geloof en zang.',
+  },
+  {
+    id: 'india-kleding', land: 'India', projectcode: 'FR230', bedrag: '25',
+    titel: 'Set nieuwe kleding voor een kind', naam: 'Set nieuwe kleding India',
+    tekst: 'Nieuwe kleren voor een kind in Grace Home.',
+  },
+  {
+    id: 'india-menstruatieset', land: 'India', projectcode: 'FR230', bedrag: '15',
+    titel: 'Menstruatieset tienermeisje', naam: 'Menstruatieset tienermeisje India',
+    tekst: 'Een tienermeisje kan elke dag naar school, ook als ze ongesteld is.',
+  },
+  {
+    id: 'paraguay-huisje', land: 'Paraguay', projectcode: 'FR430', bedrag: '250',
+    titel: 'Een huisje opknappen', naam: 'Huisje opknappen Paraguay',
+    tekst: 'Help een gezin hun woonplek te verbeteren.',
+  },
+  {
+    id: 'paraguay-schoolgeld', land: 'Paraguay', projectcode: 'FR430', bedrag: '150',
+    titel: 'Schoolgeld voor een jaar', naam: 'Schoolgeld voor een jaar Paraguay',
+    tekst: 'Een kind gaat een heel jaar naar school, in plaats van te werken.',
+  },
+  {
+    id: 'paraguay-dokter', land: 'Paraguay', projectcode: 'FR430', bedrag: '50',
+    titel: 'Bezoek aan dokter of tandarts', naam: 'Bezoek aan dokter of tandarts Paraguay',
+    tekst: 'Zorg van een dokter of tandarts voor een kind dat het nodig heeft.',
+  },
   {
     id: 'paraguay-voedselpakket', land: 'Paraguay', projectcode: 'FR430', bedrag: '30',
     titel: 'Voedselpakket voor een gezin', kop: 'Geef een gezin een voedselpakket',
@@ -30,69 +69,9 @@ export const CADEAUS = [
     fotoGroot: 'img/paraguay-voedselpakket-groot.jpg',
   },
   {
-    id: 'congo-geboortezorg', land: 'Congo', projectcode: 'FR132', bedrag: '100',
-    titel: 'Zorg bij de geboorte', naam: 'Geboortezorg Congo',
-    tekst: 'Een maand verpleegkundige zorg in de kliniek, voor moeders, baby\'s en iedereen die zorg nodig heeft.',
-  },
-  {
-    id: 'myanmar-bijbels', land: 'Myanmar', projectcode: 'FR202', bedrag: '25',
-    titel: 'Vijf Bijbels uitdelen', naam: 'Vijf Bijbels Myanmar',
-    tekst: 'Help mensen om zelf Gods Woord te ontdekken.',
-  },
-  {
-    id: 'india-bijbels-liedboeken', land: 'India', projectcode: 'FR201', bedrag: '50',
-    titel: 'Vijf Bijbels en liedboeken', naam: 'Vijf Bijbels en liedboeken India',
-    tekst: 'Steun jonge kerken met Bijbels en liedboeken, voor geloof en zang.',
-  },
-  {
-    id: 'myanmar-noodhulp', land: 'Myanmar', projectcode: 'FR202', bedrag: '15',
-    titel: 'Een noodhulppakket', naam: 'Noodhulppakket Myanmar',
-    tekst: 'Drinkwater en eerste levensbehoeften bij nood.',
-  },
-  {
-    id: 'paraguay-huisje', land: 'Paraguay', projectcode: 'FR430', bedrag: '250',
-    titel: 'Een huisje opknappen', naam: 'Huisje opknappen Paraguay',
-    tekst: 'Help een gezin hun woonplek te verbeteren.',
-  },
-  {
-    id: 'india-schoolgeld', land: 'India', projectcode: 'FR230', bedrag: '150',
-    titel: 'Schoolgeld voor een heel jaar', naam: 'Schoolgeld voor een heel jaar India',
-    tekst: 'Een kind uit Grace Home gaat een heel jaar naar school.',
-  },
-  {
-    id: 'paraguay-schoolgeld', land: 'Paraguay', projectcode: 'FR430', bedrag: '150',
-    titel: 'Schoolgeld voor een jaar', naam: 'Schoolgeld voor een jaar Paraguay',
-    tekst: 'Een kind gaat een heel jaar naar school, in plaats van te werken.',
-  },
-  {
-    id: 'india-kleding', land: 'India', projectcode: 'FR230', bedrag: '25',
-    titel: 'Set nieuwe kleding voor een kind', naam: 'Set nieuwe kleding India',
-    tekst: 'Nieuwe kleren voor een kind in Grace Home.',
-  },
-  {
-    id: 'paraguay-dokter', land: 'Paraguay', projectcode: 'FR430', bedrag: '50',
-    titel: 'Bezoek aan dokter of tandarts', naam: 'Bezoek aan dokter of tandarts Paraguay',
-    tekst: 'Zorg van een dokter of tandarts voor een kind dat het nodig heeft.',
-  },
-  {
-    id: 'india-menstruatieset', land: 'India', projectcode: 'FR230', bedrag: '15',
-    titel: 'Menstruatieset tienermeisje', naam: 'Menstruatieset tienermeisje India',
-    tekst: 'Een tienermeisje kan elke dag naar school, ook als ze ongesteld is.',
-  },
-  {
     id: 'paraguay-kleding', land: 'Paraguay', projectcode: 'FR430', bedrag: '15',
     titel: 'Set kleding voor een kind', naam: 'Set kleding voor een kind Paraguay',
     tekst: 'Warme, nieuwe kleding voor een kind.',
-  },
-  {
-    id: 'congo-schoolontbijt', land: 'Congo', projectcode: 'FR132', bedrag: '20',
-    titel: 'Een dag schoolontbijt', naam: 'Schoolontbijt Congo',
-    tekst: 'Een dag ontbijt voor de hele school: met een volle maag leer je beter.',
-  },
-  {
-    id: 'kosovo-meel', land: 'Kosovo', projectcode: 'FR205', bedrag: '15',
-    titel: 'Een zak meel', naam: 'Zak meel Kosovo',
-    tekst: 'Meel om brood te bakken voor een gezin in een dorp bij Gjakova.',
   },
   {
     id: 'congo-naaimachine', land: 'Congo', projectcode: 'FR132', bedrag: '150',
@@ -100,14 +79,39 @@ export const CADEAUS = [
     tekst: 'Een naaimachine voor de naaitraining: een vak voor de toekomst.',
   },
   {
-    id: 'kosovo-hout', land: 'Kosovo', projectcode: 'FR205', bedrag: '50',
-    titel: 'Een kuub hout', naam: 'Een kuub hout Kosovo',
-    tekst: 'Een kubieke meter hout: een warm huis voor een gezin in de winter.',
+    id: 'congo-geboortezorg', land: 'Congo', projectcode: 'FR132', bedrag: '100',
+    titel: 'Zorg bij de geboorte', naam: 'Geboortezorg Congo',
+    tekst: 'Een maand verpleegkundige zorg in de kliniek, voor moeders, baby\'s en iedereen die zorg nodig heeft.',
   },
   {
     id: 'congo-beroepsonderwijs', land: 'Congo', projectcode: 'FR132', bedrag: '40',
     titel: 'Een maand beroepsonderwijs', naam: 'Een maand beroepsonderwijs Congo',
     tekst: 'Een maand beroepsonderwijs voor een kind op de middelbare school.',
+  },
+  {
+    id: 'congo-schoolontbijt', land: 'Congo', projectcode: 'FR132', bedrag: '20',
+    titel: 'Een dag schoolontbijt', naam: 'Schoolontbijt Congo',
+    tekst: 'Een dag ontbijt voor de hele school: met een volle maag leer je beter.',
+  },
+  {
+    id: 'myanmar-bijbels', land: 'Myanmar', projectcode: 'FR202', bedrag: '25',
+    titel: 'Vijf Bijbels uitdelen', naam: 'Vijf Bijbels Myanmar',
+    tekst: 'Help mensen om zelf Gods Woord te ontdekken.',
+  },
+  {
+    id: 'myanmar-noodhulp', land: 'Myanmar', projectcode: 'FR202', bedrag: '15',
+    titel: 'Een noodhulppakket', naam: 'Noodhulppakket Myanmar',
+    tekst: 'Drinkwater en eerste levensbehoeften bij nood.',
+  },
+  {
+    id: 'kosovo-hout', land: 'Kosovo', projectcode: 'FR205', bedrag: '50',
+    titel: 'Een kuub hout', naam: 'Een kuub hout Kosovo',
+    tekst: 'Een kubieke meter hout: een warm huis voor een gezin in de winter.',
+  },
+  {
+    id: 'kosovo-meel', land: 'Kosovo', projectcode: 'FR205', bedrag: '15',
+    titel: 'Een zak meel', naam: 'Zak meel Kosovo',
+    tekst: 'Meel om brood te bakken voor een gezin in een dorp bij Gjakova.',
   },
 ].map((c) => ({ ...c, foto: `img/${c.id}.jpg`, periodiek: 'eenmalig' }));
 
