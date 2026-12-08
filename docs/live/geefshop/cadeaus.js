@@ -35,14 +35,14 @@ export const CADEAUS = [
     tekst: 'Een maand verpleegkundige zorg in de kliniek, voor moeders, baby\'s en iedereen die zorg nodig heeft.',
   },
   {
-    id: 'myanmar-bijbels', land: 'Myanmar', projectcode: 'FR202', bedrag: '20',
+    id: 'myanmar-bijbels', land: 'Myanmar', projectcode: 'FR202', bedrag: '25',
     titel: 'Vijf Bijbels uitdelen', naam: 'Vijf Bijbels Myanmar',
     tekst: 'Help mensen om zelf Gods Woord te ontdekken.',
   },
   {
-    id: 'india-bijbels-liedboeken', land: 'India', projectcode: 'FR201', bedrag: null,
-    titel: 'Bijbels en liedboeken', naam: 'Bijbels en liedboeken India',
-    tekst: 'Steun jonge kerken met materiaal voor geloof en zang.',
+    id: 'india-bijbels-liedboeken', land: 'India', projectcode: 'FR201', bedrag: '50',
+    titel: 'Vijf Bijbels en liedboeken', naam: 'Vijf Bijbels en liedboeken India',
+    tekst: 'Steun jonge kerken met Bijbels en liedboeken, voor geloof en zang.',
   },
   {
     id: 'myanmar-noodhulp', land: 'Myanmar', projectcode: 'FR202', bedrag: '15',
