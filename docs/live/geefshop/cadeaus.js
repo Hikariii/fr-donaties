@@ -19,11 +19,6 @@
 
 export const CADEAUS = [
   {
-    id: 'india-schoolstart', land: 'India', projectcode: 'FR230', bedrag: '50',
-    titel: 'Een goede schoolstart', naam: 'Schoolstart India',
-    tekst: 'Uniform, tas en schoolboeken: samen klaar om te leren.',
-  },
-  {
     id: 'paraguay-voedselpakket', land: 'Paraguay', projectcode: 'FR430', bedrag: '30',
     titel: 'Een volle voorraadkast', kop: 'Geef een gezin een volle voorraadkast',
     naam: 'Voedselpakket Paraguay',

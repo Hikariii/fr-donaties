@@ -3245,13 +3245,28 @@
   // <base href> wijst naar forerunner.nl; de live pagina staat in ../live/geefshop/.
   // ?test: de pagina verstuurt niets.
   const iframe = document.getElementById('actie');
-  iframe.src = new URL('../live/geefshop/?test', location.href).href;
 
-  // De actiepagina meldt haar hoogte, zodat de iframe geen eigen schuifbalk krijgt.
+  // Net als het Code Block op forerunner.nl: ?land=india of ?cadeau=<id> in het
+  // adres van deze pagina opent de Geefshop op dat land of cadeau.
+  const vraag = new URLSearchParams(location.search);
+  const start = vraag.get('cadeau') ? '#cadeau/' + encodeURIComponent(vraag.get('cadeau'))
+    : vraag.get('land') ? '#land/' + encodeURIComponent(vraag.get('land')) : '';
+  iframe.src = new URL('../live/geefshop/?test' + start, location.href).href;
+
   window.addEventListener('message', (e) => {
-    if (e.source !== iframe.contentWindow) return;
-    if (e.data && e.data.type === 'forerunner-actie-hoogte') {
+    if (e.source !== iframe.contentWindow || !e.data) return;
+    // De actiepagina meldt haar hoogte, zodat de iframe geen eigen schuifbalk krijgt.
+    if (e.data.type === 'forerunner-actie-hoogte') {
       iframe.style.height = Math.ceil(e.data.hoogte) + 'px';
+    }
+    // De Geefshop meldt haar adres; zet het land of cadeau in het adres van deze pagina.
+    if (e.data.type === 'forerunner-geefshop-adres') {
+      const m = /^#(land|cadeau)\/([a-z0-9-]+)$/.exec(String(e.data.adres));
+      const adres = new URL(location.href);
+      adres.searchParams.delete('land');
+      adres.searchParams.delete('cadeau');
+      if (m) adres.searchParams.set(m[1], m[2]);
+      if (adres.href !== location.href) history.replaceState(history.state, '', adres.href);
     }
   });
 </script>

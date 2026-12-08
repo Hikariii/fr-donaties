@@ -36,11 +36,12 @@ afbeeldingen.
 
 De Geefshop is één pagina met een overzicht van cadeaus en per cadeau een
 detailpagina met het formulier (`#cadeau/<id>`). Een cadeau zonder bedrag staat
-pas in de winkel als het een bedrag heeft; met `?test` zie je het al. De "+"
-bij "Waar mijn hulp het meest nodig is" klapt een bedragkiezer uit; de knop
+pas in de winkel als het een bedrag heeft; met `?test` zie je het al. Bij
+"Waar mijn hulp het meest nodig is" kiest de bezoeker een bedrag; de knop
 ernaast opent de betaalpagina voor een vrij bedrag (`#vrij-bedrag`). Die gift
 gaat naar FR000, "waar het meest nodig is", net als in het algemene
-donatieformulier.
+donatieformulier. Elk land heeft een eigen adres (`#land/india`); op
+forerunner.nl wordt dat `?land=india`, zie "Inbouwen op forerunner.info".
 
 Elke actie heeft een eigen map, en de mappen delen ook onderling geen code.
 `kind-helpen/` staat op <https://www.forerunner.nl/kind-sponsoren>: één
@@ -198,6 +199,66 @@ doorzichtige achtergrond, dus de kleur van de sectie blijft zichtbaar.
       if (e.source !== f.contentWindow) return;
       if (e.data && e.data.type === 'forerunner-actie-hoogte') {
         f.style.height = Math.ceil(e.data.hoogte) + 'px';
+      }
+    });
+  })();
+</script>
+```
+
+Voor de Geefshop is het blok iets groter: elk land en elk cadeau krijgt een
+eigen adres op forerunner.nl. `?land=india` achter het adres van de pagina
+opent de Geefshop op het filter van dat land, `?cadeau=<id>` op de
+detailpagina van een cadeau (het `id` uit `geefshop/cadeaus.js`). Kiest de
+bezoeker een ander land of cadeau, dan past het script het adres in de
+adresbalk aan, zodat de bezoeker het kan delen. Met de pagina op
+`/geefshop` zijn de adressen per land:
+
+- `https://www.forerunner.nl/geefshop?land=india`
+- `https://www.forerunner.nl/geefshop?land=paraguay`
+- `https://www.forerunner.nl/geefshop?land=congo`
+- `https://www.forerunner.nl/geefshop?land=myanmar`
+- `https://www.forerunner.nl/geefshop?land=kosovo`
+
+Een kortere link, zoals `/geefshop-india`, maak je in Squarespace met een URL
+Mapping: `/geefshop-india -> https://www.forerunner.nl/geefshop?land=india 301`.
+
+```html
+<iframe id="geefshop"
+        src="https://hikariii.github.io/fr-donaties/live/geefshop/"
+        title="Geefshop: een klein cadeau, een groot verschil"
+        scrolling="no"
+        style="display:block;width:100%;border:0;height:600px;"></iframe>
+<script>
+  (function () {
+    var f = document.getElementById('geefshop');
+
+    // ?land=india of ?cadeau=<id> in het adres van deze pagina opent de
+    // Geefshop op dat land of cadeau.
+    var vraag = new URLSearchParams(window.location.search);
+    if (vraag.get('cadeau')) {
+      f.src = f.src + '#cadeau/' + encodeURIComponent(vraag.get('cadeau'));
+    } else if (vraag.get('land')) {
+      f.src = f.src + '#land/' + encodeURIComponent(vraag.get('land'));
+    }
+
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://hikariii.github.io') return;
+      if (e.source !== f.contentWindow || !e.data) return;
+      // De pagina in de iframe meldt haar hoogte; pas de iframe daarop aan.
+      if (e.data.type === 'forerunner-actie-hoogte') {
+        f.style.height = Math.ceil(e.data.hoogte) + 'px';
+      }
+      // De Geefshop meldt haar adres; zet het land of cadeau in het adres van
+      // deze pagina, zonder een nieuwe stap in de geschiedenis.
+      if (e.data.type === 'forerunner-geefshop-adres') {
+        var m = /^#(land|cadeau)\/([a-z0-9-]+)$/.exec(String(e.data.adres));
+        var adres = new URL(window.location.href);
+        adres.searchParams.delete('land');
+        adres.searchParams.delete('cadeau');
+        if (m) adres.searchParams.set(m[1], m[2]);
+        if (adres.href !== window.location.href) {
+          history.replaceState(history.state, '', adres.href);
+        }
       }
     });
   })();

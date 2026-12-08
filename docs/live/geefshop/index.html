@@ -59,7 +59,7 @@
   import { CADEAUS, VRIJ_BEDRAG } from './cadeaus.js';
   import { startWinkel } from './winkel.js';
   import { startFormulier } from './formulier.js';
-  import { meldHoogteAanOuder } from './inbedding.js';
+  import { meldHoogteAanOuder, meldAdresAanOuder } from './inbedding.js';
 
   const kiesCadeau = startFormulier(document.getElementById('donatie'));
   startWinkel({
@@ -70,6 +70,7 @@
     toonCadeau: kiesCadeau,
   });
   meldHoogteAanOuder();
+  meldAdresAanOuder();
 </script>
 </body>
 </html>
