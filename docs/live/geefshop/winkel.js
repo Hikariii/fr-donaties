@@ -15,7 +15,8 @@ const slug = (tekst) => tekst.toLowerCase();
 
 const prijsHtml = (c) => (c.bedrag ? `€ ${bedragTekst(c.bedrag)}` : 'Bedrag volgt');
 
-// Een kaart is een link naar de detailpagina. Zonder bedrag: geen link.
+// Een kaart is een link naar de detailpagina. Zonder bedrag: geen link. De
+// klasse land-<land> geeft de kaart de rand van haar land (gedeeld.css).
 function kaartHtml(c) {
   const binnen = `
         <img src="${c.foto}" alt="" loading="lazy" draggable="false">
@@ -26,8 +27,8 @@ function kaartHtml(c) {
           <span class="knop"><span>Geef dit cadeau</span><span class="prijs">${prijsHtml(c)}</span></span>
         </span>`;
   return c.bedrag
-    ? `<a class="cadeau" href="#cadeau/${c.id}" draggable="false">${binnen}</a>`
-    : `<div class="cadeau volgt" aria-disabled="true">${binnen}</div>`;
+    ? `<a class="cadeau land-${slug(c.land)}" href="#cadeau/${c.id}" draggable="false">${binnen}</a>`
+    : `<div class="cadeau volgt land-${slug(c.land)}" aria-disabled="true">${binnen}</div>`;
 }
 
 // Bovenaan de detailpagina: terug naar alle cadeaus of naar het land.
