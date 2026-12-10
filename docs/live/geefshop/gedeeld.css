@@ -27,6 +27,9 @@ body {
 /* Geen zijmarge: de winkel lijnt uit met de pagina eromheen. De focusranden
    liggen daarom binnen de elementen, anders snijdt de iframe ze af. */
 .pagina { max-width: 1240px; margin: 0 auto; padding: .4rem 0 1rem; }
+/* Op een telefoon geeft Squarespace de inbedding geen marge aan de zijkant;
+   zonder deze marge staan de foto en de tekst tegen de rand van het scherm. */
+@media (max-width: 600px) { .pagina { padding-inline: 1rem; } }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; }
 [hidden] { display: none !important; }
@@ -114,7 +117,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--salie); outline
 
 /* Cadeaus */
 .kies { margin: 2rem 0 .9rem; font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; color: var(--petrol); }
-.cadeaus { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+/* Een ruime tussenruimte, zoals bij de wereldcadeaus van World Vision: dat oogt
+   rustiger. Op een breed scherm vier kaarten per rij. */
+.cadeaus { display: grid; gap: clamp(1.25rem, 4vw, 3.5rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
 .cadeau {
   display: flex; flex-direction: column;
   background: #fff;
@@ -174,9 +179,12 @@ a.cadeau:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; 
 .kruimel [aria-current] { color: var(--grijs); }
 
 .verhaal { display: grid; gap: 1.5rem; align-items: start; }
-@media (min-width: 760px) { .verhaal { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+/* Een kleine foto naast de tekst, zodat de tekst de hoofdzaak is. Op een smal
+   scherm staat de foto boven de tekst, ook dan niet breder dan 300px. De tekst
+   blijft prettig leesbaar: niet te lange regels. */
+@media (min-width: 760px) { .verhaal { grid-template-columns: 300px 1fr; gap: 2.5rem; } }
 .verhaal.zonder-foto { grid-template-columns: 1fr; max-width: 46rem; }
-.verhaal img { display: block; width: 100%; border-radius: var(--radius); object-fit: cover; }
+.verhaal img { display: block; width: 100%; max-width: 300px; border-radius: var(--radius); object-fit: cover; }
 .verhaal img.staand { aspect-ratio: 4 / 5; max-height: 560px; object-position: center 30%; }
 .verhaal img.liggend { aspect-ratio: 1 / 1; max-height: 560px; }
 .verhaal h1 {
@@ -185,6 +193,7 @@ a.cadeau:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; 
   color: var(--petrol);
 }
 .verhaal h1:focus { outline: none; }
+.verhaal .tekst { max-width: 40rem; }
 .verhaal .tekst p:not(.land) { margin: 0 0 1rem; }
 
 .geef-blok {
@@ -223,6 +232,13 @@ a.cadeau:focus-visible { outline: 3px solid var(--salie); outline-offset: -3px; 
   margin-top: .8rem; font-size: .85rem; color: var(--grijs); cursor: pointer;
 }
 .nieuwsbrief input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+/* De nieuwsbrief en de knop: op mobiel onder elkaar, op een breder scherm
+   naast elkaar, de nieuwsbrief links en de knop rechts uitgelijnd. */
+@media (min-width: 640px) {
+  .afronden { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .afronden .nieuwsbrief, .afronden .geef { margin-top: 0; }
+  .afronden .nieuwsbrief { align-items: center; }
+}
 .fout { color: #b00020; font-size: .85rem; margin: .4rem 0 0; }
 .fout:empty { display: none; }
 
