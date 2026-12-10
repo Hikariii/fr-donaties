@@ -92,7 +92,11 @@ export function startWinkel({ cadeaus, vrijBedrag, overzicht, detail, toonCadeau
     } else {
       const land = soort === 'land' && landen.some((l) => slug(l) === waarde) ? waarde : null;
       filter.innerHTML = filterHtml(landen, land);
-      lijst.innerHTML = inWinkel.filter((c) => !land || slug(c.land) === land).map(kaartHtml).join('');
+      // Alle cadeaus: de volgorde van cadeaus.js. Eén land: het hoogste bedrag eerst.
+      const getoond = land
+        ? inWinkel.filter((c) => slug(c.land) === land).sort((a, b) => (Number(b.bedrag) || 0) - (Number(a.bedrag) || 0))
+        : inWinkel;
+      lijst.innerHTML = getoond.map(kaartHtml).join('');
     }
     overzicht.hidden = weergave !== 'overzicht';
     detail.hidden = weergave !== 'detail';
