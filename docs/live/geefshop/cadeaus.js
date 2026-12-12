@@ -55,7 +55,7 @@ export const CADEAUS = [
     titel: 'Zorg bij de geboorte', naam: 'Geboortezorg Congo',
     tekst: 'Een maand verpleegkundige zorg in de kliniek, voor moeders, baby\'s en iedereen die zorg nodig heeft.',
     verhaal: [
-      'Meer dan 70% van de mensen in Congo heeft geen toegang tot medische zorg. In een sloppenwijk in Goma bouwt Action Uruma daarom de kliniek Uzima Tele. Uzima betekent "leven".',
+      'Meer dan 70% van de mensen in Congo heeft geen toegang tot medische zorg. In een sloppenwijk in Goma biedt Action Uruma daarom medische zorg vanuit de kliniek Uzima Tele. Uzima betekent "leven".',
       'De kliniek richt zich op zwangere vrouwen, bevallingen en zieke kinderen. Met jouw gift betaal je een maand verpleegkundige zorg.',
     ],
   },
@@ -101,7 +101,7 @@ export const CADEAUS = [
     tekst: 'Een naaimachine voor de naaitraining: een vak voor de toekomst.',
     verhaal: [
       'In Goma leren vrouwen zes maanden lang het naaivak bij Action Uruma. Velen van hen zijn door de oorlog gevlucht; een eigen inkomen is voor hen van levensbelang.',
-      'De opleiding heeft maar elf lesmachines, en de vrouwen moeten hun oefentijd delen. Met jouw gift komt er een naaimachine bij.',
+      'De opleiding heeft op dit moment elf lesmachines, om de impact te vergroten en meer vrouwen de training aan te bieden hebben we meer naaimachines nodig. In 2027 zouden we graag twee keer een groep van 40 vrouwen trainen. Met jouw gift komt er een naaimachine bij.',
     ],
   },
   {
@@ -111,24 +111,6 @@ export const CADEAUS = [
     verhaal: [
       'Nora en Metush bezoeken met hun team regelmatig arme gezinnen in de dorpen rond Gjakova, met bijbelclubs en praktische hulp zoals voedsel.',
       'Met jouw gift is er meel om brood te bakken voor een gezin in zo\'n dorp.',
-    ],
-  },
-  {
-    id: 'paraguay-schoolgeld', land: 'Paraguay', projectcode: 'FR430', bedrag: '150',
-    titel: 'Schoolgeld voor een jaar', naam: 'Schoolgeld voor een jaar Paraguay',
-    tekst: 'Een kind gaat een heel jaar naar school, in plaats van te werken.',
-    verhaal: [
-      'In Paraguay moeten veel kinderen werken in plaats van naar school gaan, zodat het gezin kan rondkomen.',
-      'Met jouw gift gaat een kind een heel jaar naar school, met schoolboeken en schoolspullen. Het kind blijft gewoon bij het eigen gezin wonen.',
-    ],
-  },
-  {
-    id: 'india-menstruatieset', land: 'India', projectcode: 'FR230', bedrag: '15',
-    titel: 'Menstruatieset tienermeisje', naam: 'Menstruatieset tienermeisje India',
-    tekst: 'Een tienermeisje kan elke dag naar school, ook als ze ongesteld is.',
-    verhaal: [
-      'Voor veel meisjes in de Indiase bergdorpen is een eigen menstruatieset niet vanzelfsprekend.',
-      'Met jouw gift kan een tienermeisje elke dag naar school, ook als ze ongesteld is. Het team van Grace Mission geeft in de dorpen ook voorlichting over hygiëne en menstruatie.',
     ],
   },
   {
@@ -143,12 +125,12 @@ export const CADEAUS = [
     fotoGroot: 'img/paraguay-voedselpakket-groot.jpg',
   },
   {
-    id: 'congo-schoolontbijt', land: 'Congo', projectcode: 'FR132', bedrag: '20',
-    titel: 'Een dag schoolontbijt', naam: 'Schoolontbijt Congo',
-    tekst: 'Een dag ontbijt voor de hele school: met een volle maag leer je beter.',
+    id: 'india-menstruatieset', land: 'India', projectcode: 'FR230', bedrag: '15',
+    titel: 'Menstruatieset tienermeisje', naam: 'Menstruatieset tienermeisje India',
+    tekst: 'Een tienermeisje kan elke dag naar school, ook als ze ongesteld is.',
     verhaal: [
-      'In een dorp in Zuid-Kivu gaan kinderen naar school die anders geen onderwijs zouden krijgen. Om ondervoeding tegen te gaan, krijgen ze op school ontbijt.',
-      'Met jouw gift ontbijt de hele school een dag. Met een volle maag leer je beter.',
+      'Voor veel meisjes in de Indiase bergdorpen is een eigen menstruatieset niet vanzelfsprekend.',
+      'Met jouw gift kan een tienermeisje elke dag naar school, ook als ze ongesteld is. Het team van Grace Mission geeft in de dorpen ook voorlichting over hygiëne en menstruatie.',
     ],
   },
   {
@@ -176,6 +158,15 @@ export const CADEAUS = [
     verhaal: [
       'Het team van Gebed & Zending in Ciudad del Este helpt kinderen en gezinnen in armoede. Dit jaar kregen twintig kinderen een schooluniform, boeken en een rugzak.',
       'Met jouw gift krijgt een kind warme, nieuwe kleding.',
+    ],
+  },
+  {
+    id: 'congo-schoolontbijt', land: 'Congo', projectcode: 'FR132', bedrag: '20',
+    titel: 'Een dag schoolontbijt', naam: 'Schoolontbijt Congo',
+    tekst: 'Een dag ontbijt voor de hele school: met een volle maag leer je beter.',
+    verhaal: [
+      'In een dorp in Zuid-Kivu gaan kinderen naar school die anders geen onderwijs zouden krijgen. Om ondervoeding tegen te gaan, krijgen ze op school ontbijt.',
+      'Met jouw gift ontbijt de hele school een dag. Met een volle maag leer je beter.',
     ],
   },
 ].map((c) => ({ ...c, foto: `img/${c.id}.jpg`, periodiek: 'eenmalig' }));
