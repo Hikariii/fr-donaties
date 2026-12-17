@@ -28,8 +28,8 @@ export const CADEAUS = [
     titel: 'Vijf Bijbels en liedboeken', naam: 'Vijf Bijbels en liedboeken India',
     tekst: 'Steun jonge kerken met Bijbels en liedboeken, voor geloof en zang.',
     verhaal: [
-      'In de bergdorpen van India hebben Grace Mission en haar partners honderden kleine gemeenten gesticht onder de Kuvi-stam.',
-      'Met jouw gift krijgen jonge kerken vijf Bijbels en vijf liedboeken. Zo kunnen gelovigen samen lezen en zingen, ook in dorpen ver van de stad.',
+      'In de afgelegen heuveldorpen van India leefde de Kuvi-stam vanuit animistische tradities. In de afgelopen dertig jaar maakte het lokale team van Grace Mission het evangelie bekend in dorpen waar mensen er nog niet eerder mee in aanraking waren gekomen. De kerkjes die daaruit zijn ontstaan, bestaan uit gelovigen van de eerste generatie. Grace Mission leidt plaatselijke voorgangers op om deze gemeenten te leiden.',
+      'Met jouw gift krijgt een Kuvi-gemeente vijf Bijbels en vijf liedboeken. Zo kunnen gelovigen tijdens hun bijeenkomsten samen uit de Bijbel lezen en zingen.',
     ],
   },
   {
@@ -37,8 +37,8 @@ export const CADEAUS = [
     titel: 'Een huisje opknappen', naam: 'Huisje opknappen Paraguay',
     tekst: 'Help een gezin hun woonplek te verbeteren.',
     verhaal: [
-      'In de arme wijken van Ciudad del Este wonen gezinnen in kleine houten huisjes. Als het regent, wordt binnen alles nat.',
-      'Met jouw gift helpt het team van Gebed & Zending een gezin hun woonplek te verbeteren. Dit jaar kon het team voor één gezin zelfs een stenen huis bouwen.',
+      'Bij huisbezoeken in Ciudad del Este zien Jacob, Nathaly en het team van Gebed & Zending hoe gezinnen wonen. In 2026 hielpen ze bijvoorbeeld een gezin met een zwaar gehandicapt zoontje, bij wie ook binnen alles nat werd als het regende. Voor hen kon het team een stenen huis bouwen, waar ze bij een flinke bui droog blijven. Zo zijn in de afgelopen jaren al meer huisjes opgeknapt (nieuw dak, gaten dichten, toilet erbij bouwen) of herbouwd.',
+      'Met jouw gift help je mee om de woning van een gezin op te knappen. Zo kan het team samen met het gezin aanpakken wat hun huis het hardst nodig heeft.',
     ],
   },
   {
@@ -46,26 +46,26 @@ export const CADEAUS = [
     titel: 'Een noodhulppakket', naam: 'Noodhulppakket Myanmar',
     tekst: 'Drinkwater en eerste levensbehoeften bij nood.',
     verhaal: [
-      'Door de burgeroorlog en de zware aardbeving zijn veel mensen in Myanmar in nood. David Lawma en zijn team vangen vluchtelingen op en delen voedsel, eerste levensbehoeften en medicijnen uit.',
-      'Met jouw gift krijgt iemand in nood een noodhulppakket.',
+      'Sinds 2021 helpt David Lawma met het team van Divine Mission mensen die door het geweld in Myanmar hun huis moesten verlaten. Toen de aardbeving van maart 2025 grote schade aanrichtte, bracht het team ook drinkwater en voedsel naar zwaar getroffen en moeilijk bereikbare plekken. In Myanmar zijn ook met regelmaat overstromingen waarbij David hulp uitdeelt aan de getroffen bevolking.',
+      'Met jouw gift help je een noodhulppakket mogelijk te maken. Zo kan het lokale team iemand die plotseling zonder voorraden zit helpen aan drinkwater en andere eerste levensbehoeften.',
     ],
   },
   {
     id: 'congo-geboortezorg', land: 'Congo', projectcode: 'FR132', bedrag: '100',
     titel: 'Zorg bij de geboorte', naam: 'Geboortezorg Congo',
-    tekst: 'Een maand verpleegkundige zorg in de kliniek, voor moeders, baby\'s en iedereen die zorg nodig heeft.',
+    tekst: 'Draag bij aan een maand verpleegkundige zorg in de kliniek, voor moeders, baby\'s en iedereen die zorg nodig heeft.',
     verhaal: [
-      'Meer dan 70% van de mensen in Congo heeft geen toegang tot medische zorg. In een sloppenwijk in Goma biedt Action Uruma daarom medische zorg vanuit de kliniek Uzima Tele. Uzima betekent "leven".',
-      'De kliniek richt zich op zwangere vrouwen, bevallingen en zieke kinderen. Met jouw gift betaal je een maand verpleegkundige zorg.',
+      'In een wijk in Goma waar medische zorg voor veel gezinnen moeilijk bereikbaar is, opende Action Uruma in 2024 de kliniek Uzima Tele. Zwangere vrouwen kunnen er terecht voor zorg en om te bevallen. Het team helpt er ook zieke kinderen en andere patiënten uit de wijk.',
+      'Met jouw gift draag je bij aan een maand verpleegkundige zorg. Zo help je de kliniek om moeders en baby’s rond de bevalling dicht bij huis te verzorgen.',
     ],
   },
   {
     id: 'kosovo-hout', land: 'Kosovo', projectcode: 'FR205', bedrag: '50',
     titel: 'Een kuub hout', naam: 'Een kuub hout Kosovo',
-    tekst: 'Een kubieke meter hout: een warm huis voor een gezin in de winter.',
+    tekst: 'Een kubieke meter hout: een warm huis voor een gezin of oudere in de winter.',
     verhaal: [
-      'Kosovo is het armste land van Europa, en de winter is er voor arme gezinnen de zwaarste tijd. Metush en Nora in Gjakova delen daarom onder meer brandhout uit.',
-      'Met jouw gift krijgt een gezin een kuub hout voor een warm huis in de winter.',
+      'In en rond Gjakova bezoeken Metush en Nora met hun team gezinnen die moeite hebben om rond te komen, vaak Roma-gezinnen. In de winter helpen ze onder meer met brandhout, omdat het in Kosovo bitter koud kan worden. Soms vriest het wel 20 graden. Vooral voor arme gezinnen en eenzame ouderen is voldoende brandhout vaak niet te betalen, terwijl het letterlijk van levensbelang is tijdens de koude winter.',
+      'Met jouw gift krijgt een gezin of oudere één kubieke meter brandhout. Daarmee kan thuis de kachel branden op koude dagen.',
     ],
   },
   {
@@ -73,8 +73,8 @@ export const CADEAUS = [
     titel: 'Bezoek aan dokter of tandarts', naam: 'Bezoek aan dokter of tandarts Paraguay',
     tekst: 'Zorg van een dokter of tandarts voor een kind dat het nodig heeft.',
     verhaal: [
-      'Het team van Gebed & Zending bezoekt gezinnen in de arme wijken van Ciudad del Este en ziet wat ze nodig hebben, ook medische hulp.',
-      'Met jouw gift kan een kind naar de dokter of de tandarts.',
+      'In wijken als San Roque en Remansito leren Jacob en Nathaly met het team van Gebed & Zending gezinnen persoonlijk kennen. Tijdens hun huisbezoeken ziet het team wanneer de gezondheid van een kind extra aandacht vraagt. Vaak zijn extra medische kosten niet te dragen voor deze arme gezinnen, waardoor relatief kleine medische problemen heel grote gevolgen kunnen hebben. Het team helpt daarom graag bij een bezoek aan de tandarts, het ziekenhuis of de dokter, of bij de aankoop van medicatie.',
+      'Met jouw gift help je de kosten van een bezoek aan een dokter of tandarts te betalen. Zo kunnen ouders met hun kind hulp zoeken wanneer onderzoek of behandeling nodig is.',
     ],
   },
   {
@@ -82,8 +82,8 @@ export const CADEAUS = [
     titel: 'Schoolgeld voor een heel jaar', naam: 'Schoolgeld voor een heel jaar India',
     tekst: 'Een kind uit Grace Home gaat een heel jaar naar school.',
     verhaal: [
-      'Grace Home is een thuis voor kinderen uit extreme armoede in de bergen van India. In de afgelegen dorpen waar zij vandaan komen, zijn nauwelijks scholen.',
-      'Met jouw gift gaat een kind een heel jaar naar school. Onderwijs is voor deze kinderen de weg uit de armoede.',
+      'Veel kinderen die bij Grace Home wonen, komen uit afgelegen heuveldorpen waar onderwijs moeilijk bereikbaar is. Bij Grace Home zorgt een Indiase familie voor een veilig thuis en krijgen de kinderen de mogelijkheid om naar school te gaan.',
+      'Met jouw gift betaal je het schoolgeld voor één kind voor een heel jaar. Zo krijgt het kind de tijd om verder te leren en te ontdekken wat het later wil doen. Sommige jongeren uit Grace Home willen bijvoorbeeld leraar worden en in hun eigen dorp lesgeven.',
     ],
   },
   {
@@ -91,8 +91,8 @@ export const CADEAUS = [
     titel: 'Vijf Bijbels uitdelen', naam: 'Vijf Bijbels Myanmar',
     tekst: 'Help mensen om zelf Gods Woord te ontdekken.',
     verhaal: [
-      'In Myanmar groeit de kerk, ondanks de burgeroorlog. David Lawma en zijn team delen Bijbels uit in hun netwerk van kleine kerken rond Taungoo. Omdat het in Myanmar illegaal is om Bijbels te verkopen, worden ze in Thailand gedrukt.',
-      'Met jouw gift krijgen vijf mensen een eigen Bijbel.',
+      'Voor veel deelnemers aan de Bijbeltrainingen van Divine Mission is een eigen Bijbel iets nieuws. Bijbels zijn schaars in Myanmar en er is moeilijk aan te komen. Het Woord van God is ontzettend kostbaar en vol bemoediging en wijsheid om hun jonge geloof te doen groeien. Tijdens de lessen lezen ze samen en bespreken ze wat de tekst voor hun leven betekent. Daarna nemen ze hun Bijbel mee om thuis verder te lezen en bij bezoeken aan anderen te gebruiken.',
+      'Met jouw gift kan het team van David Lawma vijf Bijbels uitdelen. Zo krijgen vijf mensen in Myanmar de gelegenheid om zelf Gods Woord te lezen.',
     ],
   },
   {
@@ -100,8 +100,11 @@ export const CADEAUS = [
     titel: 'Een naaimachine', naam: 'Naaimachine Congo',
     tekst: 'Een naaimachine voor de naaitraining: een vak voor de toekomst.',
     verhaal: [
-      'In Goma leren vrouwen zes maanden lang het naaivak bij Action Uruma. Velen van hen zijn door de oorlog gevlucht; een eigen inkomen is voor hen van levensbelang.',
-      'De opleiding heeft op dit moment elf lesmachines, om de impact te vergroten en meer vrouwen de training aan te bieden hebben we meer naaimachines nodig. In 2027 zouden we graag twee keer een groep van 40 vrouwen trainen. Met jouw gift komt er een naaimachine bij.',
+      'Bij Action Uruma in Goma volgen vrouwen die door het geweld hun woonplaats moesten verlaten een naaiopleiding. Zes maanden lang oefenen ze met kleding maken, verstellen en repareren. Wie de opleiding afrondt, krijgt een eigen machine mee om thuis opdrachten aan te nemen en een inkomen op te bouwen.',
+      'Het project wil de positie van kwetsbare vrouwen in en rond Goma duurzaam versterken. In de opleiding leren zij een praktisch vak waarmee zij zelf inkomen kunnen genereren. De training vergroot hun economische zelfstandigheid, zelfvertrouwen en mogelijkheden om voor hun gezin te zorgen.',
+      'Tegelijkertijd heeft de training een verbindend doel. Vrouwen uit verschillende achtergronden en gemeenschappen volgen samen les. Zij leren elkaar kennen, horen elkaars verhalen, helpen elkaar tijdens de training en vieren samen hun vooruitgang. In een regio die al jarenlang wordt gekenmerkt door conflict, ontheemding en onderlinge spanningen wil Action Uruma zo bijdragen aan herstel van vertrouwen en verbinding tussen gemeenschappen.',
+      'Daarom draagt het project de naam <i lang="fr">Recoudre nos communautés</i> – Onze gemeenschappen weer aan elkaar hechten. Door individuele vrouwen sterker te maken, wil Action Uruma tegelijk bijdragen aan sterkere en meer verbonden gemeenschappen.',
+      'Met jouw gift komt er een extra lesmachine bij. Daardoor hoeven deelnemers minder lang op een machine te wachten en krijgen ze meer tijd om zelf te oefenen.',
     ],
   },
   {
@@ -109,8 +112,8 @@ export const CADEAUS = [
     titel: 'Een zak meel', naam: 'Zak meel Kosovo',
     tekst: 'Meel om brood te bakken voor een gezin in een dorp bij Gjakova.',
     verhaal: [
-      'Nora en Metush bezoeken met hun team regelmatig arme gezinnen in de dorpen rond Gjakova, met bijbelclubs en praktische hulp zoals voedsel.',
-      'Met jouw gift is er meel om brood te bakken voor een gezin in zo\'n dorp.',
+      'Nora en Metush komen met hun team geregeld in de dorpen rond Gjakova voor Bijbelclubs en huisbezoeken. Doordat ze vaker terugkomen, kennen ze de gezinnen persoonlijk. De armoede is zo groot, dat zelfs een dagelijkse maaltijd in veel Roma-gezinnen niet vanzelfsprekend is. Daarom kan een zak meel voor veel gezinnen een grote hulp zijn, zodat zij brood kunnen bakken en te eten hebben.',
+      'Met jouw gift krijgt een gezin een zak meel. Daarmee kunnen ouders thuis brood bakken voor de maaltijden van hun gezin.',
     ],
   },
   {
@@ -119,8 +122,8 @@ export const CADEAUS = [
     naam: 'Voedselpakket Paraguay',
     tekst: 'Een voedselpakket geeft een gezin rust en houvast.',
     verhaal: [
-      'Voor gezinnen die moeite hebben om rond te komen, is voldoende eten niet vanzelfsprekend. Met jouw cadeau ontvangt een gezin belangrijke levensmiddelen. Dat betekent niet alleen voedsel op tafel, maar ook wat minder zorgen voor ouders.',
-      'Onze lokale partners kennen de gezinnen persoonlijk en zorgen ervoor dat praktische hulp op de juiste plek terechtkomt.',
+      'Het team van Gebed & Zending bezoekt gezinnen in wijken in en rond Ciudad del Este, zoals San Roque en Minga Guazú. Bij die huisbezoeken leert het team de ouders en kinderen kennen. Bij veel gezinnen heerst extreme armoede, waardoor zelfs in de basisbehoeften niet kan worden voorzien. Als deze kinderen en gezinnen een sponsor krijgen, kunnen ze een maandelijks voedselpakket en andere hulp ontvangen. Er komen echter ook regelmatig noodgevallen langs waarbij (nog) geen sponsor is. Ook deze gezinnen wil het team graag voedsel brengen.',
+      'Met jouw gift krijgt een gezin een pakket met basisproducten. Daarmee kunnen ouders thuis maaltijden klaarmaken en houden ze wat meer ruimte over voor andere dagelijkse uitgaven.',
     ],
     fotoGroot: 'img/paraguay-voedselpakket-groot.jpg',
   },
@@ -129,8 +132,8 @@ export const CADEAUS = [
     titel: 'Menstruatieset tienermeisje', naam: 'Menstruatieset tienermeisje India',
     tekst: 'Een tienermeisje kan elke dag naar school, ook als ze ongesteld is.',
     verhaal: [
-      'Voor veel meisjes in de Indiase bergdorpen is een eigen menstruatieset niet vanzelfsprekend.',
-      'Met jouw gift kan een tienermeisje elke dag naar school, ook als ze ongesteld is. Het team van Grace Mission geeft in de dorpen ook voorlichting over hygiëne en menstruatie.',
+      'Voor een tienermeisje in een afgelegen gebied in India is een menstruatieset lang niet altijd binnen bereik. Wie tijdens haar menstruatie de juiste spullen bij de hand heeft, kan naar school blijven gaan. Daardoor hoeven deze meisjes niet elke maand enkele dagen onderwijs te missen.',
+      'Met jouw gift krijgt een tienermeisje in Grace Home een eigen menstruatieset. Het team van Grace Mission geeft in de dorpen ook voorlichting over menstruatie en hygiëne, zodat ook meisjes daar beter weten hoe ze voor zichzelf kunnen zorgen.',
     ],
   },
   {
@@ -138,8 +141,8 @@ export const CADEAUS = [
     titel: 'Set nieuwe kleding voor een kind', naam: 'Set nieuwe kleding India',
     tekst: 'Nieuwe kleren voor een kind in Grace Home.',
     verhaal: [
-      'In Grace Home wonen kinderen uit extreme armoede. Ze krijgen er een veilig thuis, drie maaltijden per dag en onderwijs.',
-      'Met jouw gift krijgt een kind een set nieuwe kleding.',
+      'In Grace Home wonen (wees)kinderen voor wie het niet vanzelfsprekend is dat zij genoeg eten of kleding hebben. Deze kinderen komen uit een achtergrond van extreme armoede. De Indiase familie die dagelijks zorgt voor de kinderen heeft een groot hart, maar niet voldoende geld om al deze kinderen te onderhouden. Ze geven de kinderen onderdak en liefde, maar voor kleding en andere kosten zijn ze afhankelijk van wat God voorziet.',
+      'Met jouw gift krijgt een kind een set nieuwe kleren om te dragen op school, thuis en tijdens het spelen.',
     ],
   },
   {
@@ -147,8 +150,10 @@ export const CADEAUS = [
     titel: 'Een maand beroepsonderwijs', naam: 'Een maand beroepsonderwijs Congo',
     tekst: 'Een maand beroepsonderwijs voor een kind op de middelbare school.',
     verhaal: [
-      'Op de Mozesschool in Zuid-Kivu gaan 336 kinderen naar school. Voor de oudere leerlingen is er nu een derde leerjaar voortgezet onderwijs, met een docent die hen een vak in de bouw leert.',
-      'Met jouw gift betaal je een maand beroepsonderwijs: een vak geeft een kind later kans op werk.',
+      'Op de Mozesschool in Kashongolere kunnen leerlingen na de basisschool verder leren. In 2026 kwam er een derde jaar voortgezet onderwijs bij. Een vakdocent geeft de oudere leerlingen praktijkles in de bouw, zodat ze naast algemene vakken ook met hun handen leren werken.',
+      'Action Uruma is in 2015 gestart met het aanbieden van onderwijs aan kinderen in dit dorp. Action Uruma richt zich hierbij op de meest kwetsbare kinderen, wier ouders niet over de middelen beschikken om schoolgeld of schoolbenodigdheden te betalen. Action Uruma verzorgt basisonderwijs en is ook gestart met een middelbare school. De eerste twee jaar vormen een theoretische basis, waarna vanaf het derde jaar praktische beroepsopleidingen worden aangeboden. Op dit moment is er een opleiding die gericht is op de bouwsector.',
+      'In 2026 volgen elf leerlingen in het derde leerjaar een opleiding tot bouwvakker. Hiermee worden zij voorbereid op werk in de bouwsector, zodra zij na een schooltraject van in totaal zes jaar hun opleiding afronden.',
+      'Met jouw gift betaal je een maand beroepsonderwijs voor één leerling. De vaardigheden die jongeren op school oefenen, kunnen hen later helpen om werk te vinden en zelf inkomen te verdienen.',
     ],
   },
   {
@@ -156,8 +161,8 @@ export const CADEAUS = [
     titel: 'Set kleding voor een kind', naam: 'Set kleding voor een kind Paraguay',
     tekst: 'Warme, nieuwe kleding voor een kind.',
     verhaal: [
-      'Het team van Gebed & Zending in Ciudad del Este helpt kinderen en gezinnen in armoede. Dit jaar kregen twintig kinderen een schooluniform, boeken en een rugzak.',
-      'Met jouw gift krijgt een kind warme, nieuwe kleding.',
+      'Nieuwe kleren kopen is lastig als er thuis al bijna geen geld voor voldoende voedsel is. Het team van Gebed & Zending kent gezinnen in Ciudad del Este via huisbezoeken en activiteiten in de wijk. In 2026 kregen twintig kinderen via het team bijvoorbeeld een schooluniform en de spullen die ze nodig hadden om naar school te gaan. Het team ziet vaak dat kinderen in kapotte kleding rondlopen en wil graag helpen.',
+      'Met jouw gift krijgt een kind een set stevige kleren voor dagelijks gebruik. Daarin kan het naar school, buiten spelen en bij koeler weer warm blijven.',
     ],
   },
   {
@@ -165,8 +170,9 @@ export const CADEAUS = [
     titel: 'Een dag schoolontbijt', naam: 'Schoolontbijt Congo',
     tekst: 'Een dag ontbijt voor de hele school: met een volle maag leer je beter.',
     verhaal: [
-      'In een dorp in Zuid-Kivu gaan kinderen naar school die anders geen onderwijs zouden krijgen. Om ondervoeding tegen te gaan, krijgen ze op school ontbijt.',
-      'Met jouw gift ontbijt de hele school een dag. Met een volle maag leer je beter.',
+      'Voor kinderen op de Mozesschool in Kashongolere is thuis ontbijten niet vanzelfsprekend. Daarom zorgt het schoolteam voor ontbijt. Het helpt ondervoeding tegen te gaan en geeft kinderen energie om op te letten, vragen te stellen en mee te doen in de klas.',
+      'Sinds 2015 biedt Action Uruma onderwijs in dit dorp. Vanwege de hoge mate van ondervoeding door armoede en gewapende conflicten is Action Uruma daarnaast ook gestart met het aanbieden van een schoolontbijt: een voedzame pap met veel plantaardige eiwitten. Kinderen in het dorp eten vaak maar één maaltijd per dag. Dit heeft invloed op de mate van concentratie en schoolprestaties. Door de dag te starten met een schoolontbijt bestrijdt Action Uruma ondervoeding en krijgen de kinderen kansen op betere schoolprestaties, wat direct invloed heeft op hun kansen in de toekomst. Kinderen die ondervoed zijn, hebben een grotere kans op ziektes en daarbij minder kracht om te herstellen. Met een schoolontbijt kun je dus letterlijk een kinderleven redden.',
+      'Met jouw gift geef je de hele school één dag ontbijt. Een maaltijd vóór de les maakt een groot verschil voor een kind dat anders met een lege maag aan de schooldag begint.',
     ],
   },
 ].map((c) => ({ ...c, foto: `img/${c.id}.jpg`, periodiek: 'eenmalig' }));
