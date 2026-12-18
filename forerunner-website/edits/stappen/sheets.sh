@@ -6,4 +6,4 @@ set -e
 HERE=${0:A:h}; B=$HERE/../../browser
 [ -n "$1" ] || { echo 'usage: sheets.sh "<slug> ..." [widths]'; exit 2; }
 SLUGS="$1" WIDTHS="${2:-1280 768 390}" node $B/run.js $HERE/controle/tall.js
-python3 $HERE/controle/montage.py
+${FR_PYTHON:-python3} $HERE/controle/montage.py

@@ -26,6 +26,8 @@ module.exports = (page, cfg) => {
       const xl = [fr.left], yl = [fr.top];
       for (let i = 0; i < cols.length; i++) xl.push(xl[i] + cols[i] + gap);
       for (let i = 0; i < rows.length; i++) yl.push(yl[i] + rows[i] + gap);
+      // lines below the grid: extrapolate with the base row pitch, so a drag can add rows
+      const pitch = Math.min(...rows) + gap; for (let i = 0; i < 80; i++) yl.push(yl[yl.length - 1] + pitch);
       return { area: getComputedStyle(b).gridArea, br: { l: br.left + ox, t: br.top + oy, r: br.right + ox, b: br.bottom + oy }, xl: xl.map(v => v + ox), yl: yl.map(v => v + oy), gap, ncols: cols.length, nrows: rows.length };
     }, [blockId, o.x, o.y]);
   };
@@ -92,9 +94,11 @@ module.exports = (page, cfg) => {
       const r = await L.fr().evaluate((si) => { const s = document.querySelectorAll('section.page-section')[si].getBoundingClientRect(); return { t: s.top, b: s.bottom }; }, si);
       let cy = null;
       if (r.t > 70 && r.t < 700) cy = r.t + 25; else if (r.b > 90 && r.b < 800) cy = r.b - 20;
+      else if (r.t <= 70 && r.b > 200) cy = 100; // first section under the fixed site header: its top padding sits just below the header
       if (cy !== null) {
         await page.mouse.click(300, cy + o.y); await L.sleep(900);
-        const vis = await page.evaluate(() => [...document.querySelectorAll('[data-test="toolbar-button-settings"]')].filter(b => getComputedStyle(b).visibility === 'visible' && b.getBoundingClientRect().top > 60 && b.getBoundingClientRect().top < 800).length);
+        const vis = await page.evaluate(() => [...document.querySelectorAll('[data-test="toolbar-button-settings"]')].filter(b => getComputedStyle(b).visibility === 'visible' && b.getBoundingClientRect().top > 60 && b.getBoundingClientRect().top < 800).length
+          || [...document.querySelectorAll('button')].filter(b => /^edit section$/i.test(b.textContent.trim()) && getComputedStyle(b).visibility === 'visible' && b.getBoundingClientRect().top > 60 && b.getBoundingClientRect().top < 800).length);
         if (vis) return;
       }
     }

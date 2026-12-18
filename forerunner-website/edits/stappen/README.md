@@ -51,6 +51,9 @@ Draai deze met de editor open.
 | `blur.js` | `ID` | nee | bewezen | Klikt in de padding van de sectie: sluit panelen en bewerken. |
 | `codeblock-open.js` | `ID` | nee | bewezen | Selecteert een Code Block, opent de editor (werkbalk `Edit`) en toont de inhoud. |
 | `codeblock-set.js` | `FILE` `EXPECT` | ja | bewezen | Vervangt de hele inhoud van het open Code Block door `FILE`, alleen als de oude inhoud `EXPECT` bevat. Leest terug en vergelijkt. Bewaart `codeblock-before.html` en `codeblock-after.html` in de werkmap. Slaat niet op. |
+| `stack.js` | `SLUG` `SPEC` | ja | bewezen | Bouwt een kolom met één alinea per tekstblok: nieuwe blokken met de pijltjes op hun plek, rijen naar de tekst. `SPEC` = json `{si,c1,c2,row,items:[{id?,html}],del:[]}`. Alleen desktop. Groeit het raster als een blok onderaan vastloopt. |
+| `button-add.js` | `SLUG` `SI` `TEXT` `URL` `RECT` | ja | bewezen | Nieuwe knop in sectie `SI`, met de pijltjes naar `RECT` (r1/c1/r2/c2), tekst en link gezet en teruggelezen. |
+| `summary-add.js` | `SLUG` `SI` `TAG` `N` [`COLLECTION`] [`DEBUG`] | ja | bewezen | Nieuw Summary Block: collectie (standaard Posts), tag, lay-out Grid, `N` items. Leest het aantal getoonde items terug. Plaats het blok daarna met de pijltjes. |
 
 ## layout/: secties, ankers, telefoon
 
@@ -69,6 +72,8 @@ Draai deze met de editor open.
 | `keys.js` | `K` | ja | bewezen | Drukt toetsen in volgorde. |
 | `secshrink.js` | `SEC` `ROWS` | ja | bewezen | Maakt een sectie lager door de onderrand te slepen. |
 | `blockresize.js` | `OPS` [`STOP`] | ja | bewezen | Sleept de boven- of onderrand van blokken naar een rasterlijn. |
+| `refit.js` | `SLUG` `SI` `C1` `C2` `FROM` | ja | bewezen | Desktop: meet de tekstblokken in één kolom vanaf rij `FROM`, geeft elk precies de rijen die de tekst nodig heeft en sluit de kolom aan. |
+| `mstack.js` | `SLUG` `IDS` `ROW` `C1` | ja | bewezen | Telefoon: zet blokken van boven naar onder op de eerstvolgende vrije rij; elk blok houdt zijn hoogte. |
 
 ## media/
 
@@ -94,6 +99,8 @@ Draai deze met de editor open.
 | `pub.js` | `S` | Secties met anker zoals de bezoeker ze ziet. |
 | `tall.js` + `montage.py` | `SLUGS` [`WIDTHS`] | Weergavebladen; gebruik `sheets.sh`. |
 | `imgs.js` | `SLUGS` | Elke foto apart, op 1280. |
+| `textcompare.py` | `EXPECTED.json` [`AUDIT.json`] | Na `audit.js`: staat elke verwachte kop en alinea op de pagina (MISSING), en staat er tekst die niet verwacht is (EXTRA)? Python, geen browser. |
+| `live-diff.py` | `save DIR PATH...` / `check DIR` | Bewaar live pagina's vóór het werk en vergelijk erna tekst, links en foto's in `<main>`. Python, geen browser. |
 
 De controles in `controle/` openen pagina's als beheerder
 (`<beheeradres>/<slug>?noredirect`), dus ook uitgeschakelde pagina's.

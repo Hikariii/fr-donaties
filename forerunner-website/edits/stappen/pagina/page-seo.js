@@ -12,5 +12,11 @@ const s=await sl.inputValue(); if(s!==SLUG) return 'ABORT slug '+s;
 
 await page.locator('[role=dialog]').getByText('SEO',{exact:true}).first().click(); await page.waitForTimeout(1200);
 for(const [l,v] of [['SEO Title (Optional)',STITLE],['SEO Description (Optional)',SDESC]]){ const i=page.locator(`[role=dialog] textarea[aria-label="${l}"]`).first(); await i.scrollIntoViewIfNeeded(); await i.click(); await page.keyboard.press('Meta+A'); await page.keyboard.insertText(v); await page.keyboard.press('Tab'); await page.waitForTimeout(400); log.push(l+' '+((await i.inputValue())===v?'ok':'DIFF '+await i.inputValue())); }
-const sv=page.getByText(/^save$/i); let done=false; for(let i=0;i<await sv.count();i++){const q=await sv.nth(i).boundingBox(); if(q&&q.x>290&&q.y<160){await page.mouse.click(q.x+q.width/2,q.y+q.height/2); done=true; break;}}
-await page.waitForTimeout(3000); log.push('save '+done+' dialogs '+await page.locator('[role=dialog]').count()); return log.join('\n');
+// Older panels have a Save button; the current one saves on CLOSE (seen 2026-12-18). Click whichever is there.
+let how='none'; for(const re of [/^save$/i,/^close$/i]){ const sv=page.getByText(re); for(let i=0;i<await sv.count();i++){const q=await sv.nth(i).boundingBox(); if(q&&q.x>290&&q.y<160){await page.mouse.click(q.x+q.width/2,q.y+q.height/2); how=String(re); break;}} if(how!=='none') break; }
+await page.waitForTimeout(3000); log.push('closed via '+how+', dialogs '+await page.locator('[role=dialog]').count());
+// read back from the page itself (Squarespace adds " — <site name>" to the title)
+const p=await ctx.newPage(); await p.goto(cfg.admin+'/'+SLUG+'?noredirect',{waitUntil:'domcontentloaded'});
+const [t,d]=await p.evaluate(()=>[document.title,document.querySelector('meta[name=description]')?.content||'']); await p.close();
+log.push('title '+(t.startsWith(STITLE)?'ok':'DIFF '+t)); log.push('description '+(d===SDESC?'ok':'DIFF '+d));
+return log.join('\n');
