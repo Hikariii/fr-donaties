@@ -32,8 +32,7 @@ Gecontroleerd op 2026-12-18 met `controle/iframes.js`:
 | `/geef-hoop-grace-home` | `grace-home-actie` | `https://go.forerunner.nl/actie/grace-home/` (FR230) |
 | `/geef-hoop-paraguay` | `geef-hoop-paraguay` | `https://go.forerunner.nl/actie/geef-hoop-paraguay/` (FR430) |
 | `/kind-sponsoren` | `kind-helpen` | `https://go.forerunner.nl/actie/kind-helpen/` (FR230 en FR430) |
-
-De Geefshop staat nog niet op forerunner.nl (`/geefshop` geeft 404).
+| `/geefshop` | `geefshop` | `https://go.forerunner.nl/actie/geefshop/` (cadeaus met eigen projectcode, vrij bedrag op FR000); live sinds 2026-12-18, in het hoofdmenu na Nieuws |
 
 Controleer de lijst opnieuw voordat je erop bouwt; een mens kan pagina's
 wijzigen.
@@ -56,3 +55,7 @@ nodig is".
   toevoegen of wijzigen.
 - [`controle/iframes.js`](controle/iframes.js): publieke controle van alle
   iframes op een pagina, op 390 en 1280 pixels.
+- [`controle/geefshop-live.js`](controle/geefshop-live.js) en
+  [`controle/geefshop-flow.js`](controle/geefshop-flow.js): de Geefshop live,
+  en de donatieflow in de testmodus. Draai ze met
+  `node browser/run.js go-forerunner/controle/<naam>.js`.

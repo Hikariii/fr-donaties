@@ -30,6 +30,28 @@ daar niet onder: daarvoor is een edit-strategie nodig (`../edits/README.md`).
 5. Opslaan met de bewaakte stap uit de strategie (`save-live.js` voor een live
    pagina).
 
+Proefgedraaid voor de Geefshop (2026-12-18):
+
+```sh
+ID=<blok-id uit inv.js> node browser/run.js edits/stappen/inhoud/codeblock-open.js
+FILE=<blok.html> EXPECT=<oude iframe-id> node browser/run.js edits/stappen/inhoud/codeblock-set.js
+```
+
+Bewaar het blok uit de docs eerst als bestand in `.plan/`. `codeblock-set.js`
+leest terug en meldt `readback EQUAL`.
+
+## Wat de eigenaar vooraf kan zien
+
+De editor, de preview en de beheer-URL draaien op het domein van Squarespace.
+go.forerunner.nl staat dat niet toe als ouder van de iframe. Daar zie je dus
+een grijs vlak met een gebroken-pagina-icoon, ook bij een pagina die werkt. De
+indeling (menu, sectie, footer) zie je wel. Spreek in de strategie af hoe de
+eigenaar de iframe controleert:
+
+- de pagina kort aanzetten en live bekijken (gekozen bij de Geefshop), of
+- schermafbeeldingen van een nagebootste weergave: de agent laadt de live
+  pagina in een eigen headless browser en zet daar de iframe.
+
 ## Na het opslaan
 
 1. `SLUGS=<slug> node browser/run.js go-forerunner/controle/iframes.js`
@@ -44,10 +66,21 @@ daar niet onder: daarvoor is een edit-strategie nodig (`../edits/README.md`).
    `?test&donatie=betaald` of `?test&fout=email`.
 5. Een regel in `edits/LOGBOEK.md` als je iets nieuws leerde.
 
+De testmodus is niet te bereiken via forerunner.nl: het Code Block geeft
+alleen `donatie` en `fout` door aan de iframe. Test de hele flow daarom met
+een headless pagina op forerunner.nl, waarin de stap de iframe-src op `?test`
+zet. Voor de Geefshop staat dat in `controle/geefshop-flow.js`: vrij bedrag en
+cadeau, op 390 en 1280, met de velden die naar de backend zouden gaan.
+`controle/geefshop-live.js` controleert foto's (na scrollen), `?land=`,
+`?cadeau=`, de terugkeer en de terugknop. Doe na livegang één echte betaling;
+dat doet de eigenaar.
+
 ## Bekende valkuilen
 
 - De formulieren melden hun hoogte na het laden en na 0,5, 1,5, 3 en 6
   seconden. Een controle eerder dan 7 seconden na het laden kan een te lage
   iframe zien.
+- Een schermafbeelding van de hele pagina toont foto's met lazy loading pas
+  nadat de pagina is doorgescrold.
 - Mollie mag niet in een iframe. Het algemene formulier opent de betaling in een
   nieuw tabblad, een actiepagina in het hele venster (`target="_top"`).

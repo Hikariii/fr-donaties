@@ -18,6 +18,13 @@ seconden een 404 (`status.sh <slug>`). De sitemap loopt achter.
   de muis 4 px onder de onderrand van het laatste item, in **één** stap. Een
   stap die eindigt met de muis ingedrukt laat hem hangen.
 - Slepen slaat meteen op.
+- Een nieuwe pagina of kopie landt in "Not Linked". Op hoofdniveau zetten,
+  na een bestaand item: `nav-look.js` en dan
+  `T="<titel>" AFTER="<titel erboven>" node browser/run.js edits/stappen/pagina/nav-move.js --window nav`
+  (bewezen voor Geefshop na Nieuws, 2026-12-18). Een uitgeschakelde pagina
+  staat grijs in het menu en is publiek onzichtbaar.
+- De oranje knop Doneer rechts is een knop in de header, geen pagina in de
+  navigatie. "Tussen Nieuws en Doneer" is dus: als laatste in Main Navigation.
 - Verplaats nooit items die niet in de opdracht staan.
 
 ## Redirects (URL mappings)
