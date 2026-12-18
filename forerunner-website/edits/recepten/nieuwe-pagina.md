@@ -31,3 +31,10 @@ uitgeschakelde pagina's.
 7. Controleer telefoon en desktop, en of de pagina 404 geeft
    (`status.sh concept-<slug>`).
 8. De eigenaar zet de pagina live en geeft haar de definitieve slug.
+
+Een kopie mag meteen de definitieve slug krijgen als die nog vrij is: een
+uitgeschakelde pagina geeft 404. Zo deed de Geefshop het (2026-12-18).
+Met een tijdelijke slug moet de eigenaar later nog hernoemen.
+
+Een sectie met één kop over de hele breedte verwijder je niet met `delsec.js`:
+de klik opent de tekst. Gebruik `secselect-margin.js` en `secremove.js`.

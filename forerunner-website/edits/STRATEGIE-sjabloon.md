@@ -26,7 +26,7 @@ eigenaar de pagina live zet.
 - [ ] **Knoppen en donatielinks**: projectcode(s) en doel van elke knop
 - [ ] **SEO-titel, beschrijving en deelafbeelding**: in deze opdracht ja / nee
 - [ ] **Telefoonweergave**: controleren en bijstellen ja / nee
-- [ ] **Controle door de eigenaar**: na de eerste pagina / aan het eind
+- [ ] **Controle door de eigenaar**: na de eerste pagina / aan het eind; en hoe: preview in de editor / schermafbeeldingen / kort live. Een iframe van go.forerunner.nl is in de editor niet te zien.
 - [ ] **Live zetten**: doet de eigenaar zelf (standaard)
 
 ## Mag zonder vragen

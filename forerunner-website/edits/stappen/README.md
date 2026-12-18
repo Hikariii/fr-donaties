@@ -20,7 +20,7 @@ Draai deze in het tabblad van `/config/pages`.
 | `login-check.js` | | nee | bewezen | Is de eigenaar ingelogd? Toont rijen met CONCEPT. |
 | `pages-panel-open.js` | | nee | bewezen | Opent het paneel Pages en toont de rijen. |
 | `page-look.js` | `TITLE` `SLUG` | nee | bewezen | Leest de tabs SEO, Social Image en Advanced. |
-| `page-nth.js` | `TITLE` `N` [`WANT` `NEW_TITLE` `NEW_SLUG`] | alleen met `NEW_*` | bewezen | Leest de n-de rij met deze titel (slug, aan/uit). Met `NEW_*`: hernoemt, alleen als de slug `WANT` is en de pagina uit staat. |
+| `page-nth.js` | `TITLE` `N` [`WANT` `NEW_TITLE` `NEW_SLUG`] | alleen met `NEW_*` | bewezen | Leest de n-de rij met deze titel (`N` telt vanaf 0) (slug, aan/uit). Met `NEW_*`: hernoemt, alleen als de slug `WANT` is en de pagina uit staat. |
 | `page-copy.js` | `SRC_TITLE` `SRC_SLUG` | ja | bewezen | Kopieert een pagina en schakelt de kopie meteen uit. |
 | `page-disable.js` | `TITLE` `SLUG` | ja | bewezen | Schakelt een pagina uit na controle van de slug. |
 | `page-settings-set.js` | `TITLE` `SLUG` `NEW_TITLE` `NEW_SLUG` | ja | bewezen | Zet titels en slug van een **uitgeschakelde** pagina. |
@@ -31,7 +31,9 @@ Draai deze in het tabblad van `/config/pages`.
 | `reload-edit.js` | | nee | hulp | Herlaadt de beheeromgeving. |
 | `exit.js` | | nee | bewezen | Verlaat de editor via de knop "Exit" en meldt open dialogen. |
 | `unpreview.js` | | nee | hulp | Terug uit de volledige preview (na Escape in een naamveld). |
-| `close.js`, `esc.js` | | nee | hulp | Sluit een dialoog / drukt drie keer Escape. |
+| `close.js`, `esc.js` | | nee | hulp | Sluit een dialoog / drukt drie keer Escape. Let op: `esc.js` op `/config/pages` verlaat de beheeromgeving; daarna vindt `run.js` geen tab met `/config` meer (`pages-panel-open.js --tab squarespace.com` herstelt dat). |
+| `nav-look.js` | | nee | bewezen | Draai met `--window nav`: hoog venster, toont elke rij met y-positie. |
+| `nav-move.js` | `T` `AFTER` | ja | bewezen | Draai met `--window nav`: sleept rij `T` tot net onder `AFTER`, op hetzelfde niveau. Slepen slaat meteen op. Leest de laatste rijen van Main Navigation terug. |
 
 ## inhoud/: tekst, links, knoppen
 
@@ -47,6 +49,8 @@ Draai deze met de editor open.
 | `ops.js` | `OPS` | ja | bewezen | Tekst vervangen of een woord linken, volgens een lijst. |
 | `openblock.js` | `ID` | nee | hulp | Selecteert een blok en opent het paneel. |
 | `blur.js` | `ID` | nee | bewezen | Klikt in de padding van de sectie: sluit panelen en bewerken. |
+| `codeblock-open.js` | `ID` | nee | bewezen | Selecteert een Code Block, opent de editor (werkbalk `Edit`) en toont de inhoud. |
+| `codeblock-set.js` | `FILE` `EXPECT` | ja | bewezen | Vervangt de hele inhoud van het open Code Block door `FILE`, alleen als de oude inhoud `EXPECT` bevat. Leest terug en vergelijkt. Bewaart `codeblock-before.html` en `codeblock-after.html` in de werkmap. Slaat niet op. |
 
 ## layout/: secties, ankers, telefoon
 
@@ -56,7 +60,9 @@ Draai deze met de editor open.
 | `secset.js` / `secset2.js` | `SECID` | nee | bewezen | Opent de sectie-instellingen (secset2: klassieke sectie). |
 | `anchor.js` | `SECID` `A` | ja | bewezen | Zet het anker van de sectie (paneel open via secset). |
 | `secbtn.js` | `SECID` `B` [`TIMES`] | ja | bewezen | Werkbalk van de sectie: 0 dupliceren, 2 omhoog, 3 omlaag. |
-| `delsec.js` / `delsec2.js` | `SECID` `MUST` | ja | bewezen | Verwijdert één sectie in `<main>`, alleen als `MUST` erin staat. Alleen op een eigen kopie. `delconfirm.js` bevestigt. |
+| `delsec.js` / `delsec2.js` | `SECID` `MUST` | ja | bewezen | Verwijdert één sectie in `<main>`, alleen als `MUST` erin staat. Alleen op een eigen kopie. `delconfirm.js` bevestigt. Faalt als een blok de hele sectie vult: gebruik dan de twee stappen hieronder. |
+| `secselect-margin.js` | `SI` | nee | bewezen | Selecteert sectie `SI` (index uit `inv.js`) met een klik in de linkermarge, buiten elk blok. Telt de REMOVE-knoppen. |
+| `secremove.js` | `SI` `MUST` | ja | bewezen | Na `secselect-margin.js`: klikt de enige REMOVE-knop en bevestigt, alleen als sectie `SI` `MUST` bevat. |
 | `order.js` | `WANT` | ja | bewezen | Volgorde van blokken op de telefoon, voor één sectie. |
 | `ord.js` | `ID` `DIR` `N` | ja | hulp | Eén blok omhoog of omlaag op de telefoon. |
 | `nudge.js` | `ID` `KEY` `N` [`PRE` `AT`] | ja | bewezen | Schuift een blok met het toetsenbord. |
@@ -97,5 +103,5 @@ De controles in `controle/` openen pagina's als beheerder
 | Script | Wat |
 | --- | --- |
 | `page.sh "<titel>" <slug> <spec.json>` | Openen, vullen en opslaan van een conceptpagina, in één keer. |
-| `sheets.sh "<slugs>" [breedtes]` | Weergavebladen op 1280, 768 en 390. |
+| `sheets.sh "<slugs>" [breedtes]` | Weergavebladen op 1280, 768 en 390. Een iframe van go.forerunner.nl blijft hier leeg (beheer-URL); controleer die met `go-forerunner/controle/`. |
 | `status.sh <slug> ...` | Publieke status (200/404), doorverwijzing en sitemap. |
