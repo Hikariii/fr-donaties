@@ -68,6 +68,20 @@ Labels in panelen lijken in hoofdletters, maar de tekst is anders
   Kijk of er gaten onder ontstaan (`controle/gaps.js`).
 - Een terugleescontrole moet vergelijken wat je wijzigt. `fill.js` vergelijkt
   tekst én linkadressen.
+- Eén alinea per blok (bewezen 2026-12-18): bouw de kolom met
+  `inhoud/stack.js`. Een nieuw blok landt op rij 1–3, kolom 2–10, en heeft de
+  focus. Verplaats het eerst met de pijltjes; daarna pas randen slepen. Een
+  sleep over een ander blok pakt anders dat blok. Pijltjes gaan verloren bij
+  snel drukken: wacht 250 ms en lees terug.
+- Rijen zijn ongeveer 39,5 px (28,47 + 11 tussenruimte). Aantal rijen voor een
+  blok: `ceil((hoogte + 11) / 39,47)`. Daarna `layout/refit.js` als de kolom
+  verschoven is.
+- Rechterrand op kolomlijn 27 laat zich niet naar 26 slepen: schuif het blok
+  eerst één kolom naar links, en zet dan de rand.
+- Onderaan het raster stoppen de pijltjes. Sleep de onderrand van het blok
+  een paar rijen omlaag; dan groeit het raster.
+- Een leeg tekstblok zonder ProseMirror is niet te vullen. Verwijder het en maak
+  een nieuw blok.
 
 ## Kopniveaus
 
@@ -113,6 +127,11 @@ Labels in panelen lijken in hoofdletters, maar de tekst is anders
   het blok, in het lege deel, zodat de grepen verschijnen. Dan de pijltjes
   (`layout/keys.js`). Een klik op de tekst start het bewerken; dan verplaatsen
   de pijltjes alleen de cursor.
+- Op de telefoon groeien tekstblokken zelf naar hun tekst. Zet je ze met
+  randen op één rij, dan schuiven ze over elkaar. Gebruik `layout/mstack.js`:
+  van boven naar onder, elk blok op de eerste vrije rij.
+- `layout/secshrink.js` werkt ook in de telefoonweergave en haalt daar lege
+  rijen onder het laatste blok weg.
 - `layout/secshrink.js` sleept de onderrand van een sectie omhoog,
   `layout/blockresize.js` sleept een blokrand naar een rasterlijn.
 
@@ -129,6 +148,15 @@ Labels in panelen lijken in hoofdletters, maar de tekst is anders
   (weggooien) in "Exit Without Saving?", en lees het raster terug.
 - Wijzigingen in een blokpaneel (alt-tekst) en in het instellingenpaneel worden
   meteen opgeslagen. De Save-knop blijft dan grijs.
+- Sla op na elke afgeronde sectie, niet pas aan het eind van de pagina. Gaat
+  daarna iets mis, dan verlies je alleen die ene sectie.
+- Is een reeks stappen misgegaan (blokken over elkaar, foto platgedrukt), gooi
+  het werk dan weg (Exit, dan `Exit` in "Exit Without Saving?") en begin
+  opnieuw vanaf de laatste Save. Herstellen kost meer tijd en laat vaak resten
+  achter.
+- Een reeks die langer dan 10 minuten duurt (een lange `stack.js`), draai je
+  op de achtergrond met de uitvoer naar een bestand. Een opdracht op de
+  voorgrond wordt na 10 minuten afgebroken, en de stap stopt dan halverwege.
 
 ## Controleren
 
