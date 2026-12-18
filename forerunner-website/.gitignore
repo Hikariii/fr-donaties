@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+*.pyc
+# Working files (screenshots, browser profile) live outside the repo, see browser/config.js

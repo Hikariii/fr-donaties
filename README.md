@@ -16,6 +16,22 @@ https://hikariii.github.io/fr-donaties/
 
 Alle andere mappen in `docs/` zijn ontwerpen en prototypes.
 
+## Website forerunner.nl: `forerunner-website/`
+
+De map [`forerunner-website/`](forerunner-website/README.md) beschrijft hoe we
+werken aan www.forerunner.nl (Squarespace), met Playwright in een browser
+waarin de eigenaar zelf inlogt. Er staan documenten en scripts in voor:
+
+- **edits**: pagina's bewerken en nieuwe pagina's maken. Elke opdracht begint
+  met een edit-strategie (kopie of live, foto's wel of niet controleren);
+- **seo**: meten met Search Console, Bing en Ahrefs, de site crawlen en
+  controleren na een fix;
+- **go-forerunner**: de iframes van go.forerunner.nl in Code Blocks inbouwen en
+  controleren.
+
+Begin met [`forerunner-website/README.md`](forerunner-website/README.md) en
+[`forerunner-website/REGELS.md`](forerunner-website/REGELS.md).
+
 ## Plan: meerdere pagina's in `docs/`
 
 Dit plan is deels uitgevoerd: het formulier staat in `docs/doneer/` en de

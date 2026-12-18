@@ -1,0 +1,1 @@
+const p=await ctx.newPage(); await p.goto(cfg.admin+'/'+process.env.S+'?noredirect',{waitUntil:'load'}); await p.waitForTimeout(1500); const r=await p.evaluate(()=>[...document.querySelectorAll('main section.page-section')].map(s=>s.dataset.sectionId.slice(-4)+'#'+s.id+' '+s.innerText.replace(/\s+/g,' ').slice(0,40)).join('\n')); await p.close(); return r;

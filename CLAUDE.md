@@ -27,3 +27,11 @@ Ontbreekt de koppeling in een worktree? Herstel de koppeling in drie stappen:
 2. Verplaats de bestanden naar `.plan/` in de hoofdmap als `.plan/` een echte
    map is.
 3. Start de sessie opnieuw.
+
+## Werk aan www.forerunner.nl
+
+Werk je aan de website www.forerunner.nl (Squarespace): een pagina bewerken
+of maken, SEO meten, of een formulier van go.forerunner.nl inbouwen? Lees dan
+eerst `forerunner-website/README.md` en `forerunner-website/REGELS.md`. Een
+bewerking in Squarespace begint altijd met een edit-strategie die de eigenaar
+goedkeurt (`forerunner-website/edits/README.md`).

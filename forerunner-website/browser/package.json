@@ -1,0 +1,9 @@
+{
+  "name": "forerunner-website-browser",
+  "private": true,
+  "description": "Playwright runner for editing and checking www.forerunner.nl (Squarespace) over CDP",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

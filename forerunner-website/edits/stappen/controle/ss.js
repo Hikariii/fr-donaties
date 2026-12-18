@@ -1,0 +1,1 @@
+await page.screenshot({path:cfg.out('shot.png'),scale:'css'}); return page.url()+' dialogs '+await page.locator('[role=dialog]').count()+' rows '+await page.locator('button[aria-label^="Page settings "]').count();
