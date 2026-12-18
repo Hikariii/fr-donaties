@@ -1,0 +1,5 @@
+// env PRE "x,y" click first; ID block; KEY e.g. ArrowUp; N times. Select a block and nudge it with the keyboard
+const {PRE,ID,KEY,N,AT}=process.env; if(PRE){const [x,y]=PRE.split(',');await page.mouse.click(+x,+y);await L.sleep(800);}
+const st=()=>L.fr().evaluate(id=>{const b=document.querySelector(`[data-block-id="${id}"].fe-block`),r=b.getBoundingClientRect(),c=getComputedStyle(b);return {x:r.x,y:r.y,w:r.width,h:r.height,g:c.gridRowStart+'-'+c.gridRowEnd}},ID);
+const o=await L.off(); let s=await st(); for(let k=0;k<12&&!(s.y>60&&s.y<330);k++){await page.mouse.move(o.x+200,400);await page.mouse.wheel(0,Math.max(-1200,Math.min(1200,s.y-200)));await L.sleep(700);s=await st();} const a=(AT||'0.97,0.5').split(',').map(Number);  s=await st(); await page.mouse.click(o.x+s.x+s.w*a[0],o.y+s.y+s.h*a[1]); await L.sleep(800);
+for(let i=0;i<+N;i++){await page.keyboard.press(KEY);await L.sleep(350);} const e=await st(); await page.screenshot({path:cfg.out('shot.png'),scale:'css'}); return s.g+' -> '+e.g;

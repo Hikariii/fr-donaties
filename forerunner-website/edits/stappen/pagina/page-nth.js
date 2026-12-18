@@ -1,0 +1,12 @@
+// env TITLE, N: open settings of the Nth row with this title; NEW_TITLE/NEW_SLUG optional, WANT = required current slug. Reports slug + enabled.
+const {TITLE,N,WANT,NEW_TITLE,NEW_SLUG}=process.env; if(await page.locator('[role=dialog]').count()) return 'ABORT dialog open';
+const b=page.locator(`button[aria-label="Page settings ${TITLE}"]`).nth(+N); await b.evaluate(e=>e.scrollIntoView({block:'center'})); await page.waitForTimeout(700);
+const y=await b.evaluate(e=>{let r=e;while(r.parentElement&&r.parentElement.querySelectorAll('button[aria-label^="Page settings "]').length===1)r=r.parentElement;const c=r.getBoundingClientRect();return c.y+c.height/2});
+await page.mouse.move(150,y); await page.waitForTimeout(400); const q=await b.boundingBox(); await page.mouse.click(q.x+q.width/2,q.y+q.height/2);
+const sl=page.locator('input[aria-label="URL Slug"]'); await sl.waitFor({timeout:10000}); await page.waitForTimeout(700);
+const s=await sl.inputValue(); const on=await page.evaluate(()=>{const l=[...document.querySelectorAll('[role=dialog] *')].find(e=>e.children.length===0&&e.textContent.trim()==='Enable Page'); let r=l; while(r&&!r.querySelector('input[type=checkbox]')) r=r.parentElement; return r&&r.querySelector('input[type=checkbox]').checked;});
+const t=await page.locator('[role=dialog] input[aria-label="Page Title"]').inputValue(); const log=[s,'enabled='+on,t];
+if(NEW_TITLE){ if(s!==WANT||on!==false) return 'ABORT '+log.join(' '); for(const [l,v] of [['Page Title',NEW_TITLE],['Navigation Title',NEW_TITLE],['URL Slug',NEW_SLUG]]) if(v){const i=page.locator(`[role=dialog] input[aria-label="${l}"]`); await i.click(); await page.keyboard.press('Meta+A'); await page.keyboard.insertText(v); await page.keyboard.press('Tab'); await page.waitForTimeout(400); log.push(l+'='+await i.inputValue());}
+ const sv=page.getByText(/^save$/i); for(let i=0;i<await sv.count();i++){const k=await sv.nth(i).boundingBox(); if(k&&k.x>290&&k.y<160){await page.mouse.click(k.x+k.width/2,k.y+k.height/2);break;}} await page.waitForTimeout(3000);}
+else {await page.screenshot({path:cfg.out('shot.png'),scale:'css'}); const c=page.locator('[role=dialog] button[aria-label="Close"],[role=dialog] button[aria-label="Back"]'); if(await c.count()) await c.first().click(); else await page.keyboard.press('Escape'); await page.waitForTimeout(1200);}
+log.push('dialogs '+await page.locator('[role=dialog]').count()); return log.join(' | ');

@@ -1,0 +1,1 @@
+return JSON.stringify(await L.fr().evaluate(()=>[...document.querySelectorAll('main section.page-section')].map(s=>[s.dataset.sectionId,s.innerText.replace(/\s+/g,' ').slice(0,40),[...s.querySelectorAll('.fe-block')].map(b=>b.dataset.blockId)])),null,0);
